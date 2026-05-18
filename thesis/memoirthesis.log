@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.29 (MiKTeX 26.2) (preloaded format=pdflatex 2026.5.13)  17 MAY 2026 14:04
+This is pdfTeX, Version 3.141592653-2.6-1.40.29 (MiKTeX 26.2) (preloaded format=pdflatex 2026.5.13)  18 MAY 2026 23:09
 entering extended mode
  restricted \write18 enabled.
  file:line:error style messages enabled.
@@ -1672,7 +1672,7 @@ line 142.
 Package nag Info: Command \topcaption not defined, skipping amendment on input 
 line 142.
  (frontmatter/title.tex
-<logos/AITU.png, id=302, 137.01187pt x 78.2925pt>
+<logos/AITU.png, id=270, 137.01187pt x 78.2925pt>
 File: logos/AITU.png Graphic file (type png)
 <use logos/AITU.png>
 Package pdftex.def Info: logos/AITU.png  used on input line 58.
@@ -1729,7 +1729,7 @@ Package microtype Info: Loading generic protrusion settings for font family
 
 
 
-] (memoirthesis.lot [3]) [4]
+] (memoirthesis.lot) [3] [4]
 (memoirthesis.lof) [5] (memoirthesis.toc [6] [7]) [8] (frontmatter/intro.tex
 pdfTeX warning (ext4): destination with the same identifier (name{page.1}) has 
 been already used, duplicate ignored
@@ -1748,161 +1748,111 @@ Package babel Info: 'russian' activates 'russian' shorthands.
 
 ] [5] [6]
 LaTeX Font Info:    Font shape `T2A/cmtt/bx/n' in size <12> not available
-(Font)              Font shape `T2A/cmtt/m/n' tried instead on input line 54.
+(Font)              Font shape `T2A/cmtt/m/n' tried instead on input line 53.
  [7]
-Underfull \hbox (badness 1325) in paragraph at lines 58--59
+Underfull \hbox (badness 1325) in paragraph at lines 57--58
 \T2A/cmr/m/n/12 спект Та-у-ел-сиз-дикї[], []ѕули-ца Абаяї[], []ѕКа-бан-бай ба-т
 ы-ра
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 71--71
+Underfull \hbox (badness 10000) in paragraph at lines 70--70
 []|\T2A/cmr/bx/n/12 Typical
  []
 
 
-Underfull \hbox (badness 7649) in paragraph at lines 71--71
+Underfull \hbox (badness 7649) in paragraph at lines 70--70
 \T2A/cmr/bx/n/12 Span (to-
  []
 
 
-Underfull \hbox (badness 5460) in paragraph at lines 71--72
+Underfull \hbox (badness 5460) in paragraph at lines 70--71
 []|\T2A/cmr/bx/n/12 Principal Ex-trac-
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 74--75
+Underfull \hbox (badness 10000) in paragraph at lines 73--74
 []|\T2A/cmr/m/n/12 Semantic con-fu-sion
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 76--77
+Underfull \hbox (badness 10000) in paragraph at lines 75--76
 []|\T2A/cmr/m/n/12 Abbreviation, bilin-
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 78--79
+Underfull \hbox (badness 10000) in paragraph at lines 77--78
 []|\T2A/cmr/m/n/12 Internal com-po-si-
  []
 
 
-Overfull \hbox (9.20409pt too wide) in paragraph at lines 69--81
+Overfull \hbox (9.20409pt too wide) in paragraph at lines 68--80
  [][] 
  []
 
-[8]
-Underfull \hbox (badness 1189) in paragraph at lines 83--84
-[]\T2A/cmtt/m/n/12 ROUTE_NUM \T2A/cmr/m/n/12 and \T2A/cmtt/m/n/12 STOP_NAME \T2
-A/cmr/m/n/12 ap-pear to be the most fre-quent en-tity types as
- []
-
-[9] [10] [11] [12] [13]
-Underfull \hbox (badness 3668) in paragraph at lines 199--200
-\T2A/cmr/m/n/12 Recent years have seen the rise of instruction-tuned large lan-
-guage mod-els
- []
-
-[14] [15] [16] [17]
-Overfull \hbox (5.78654pt too wide) in paragraph at lines 252--252
+[8] [9] [10] [11] [12] [13] [14] [15] [16]
+Overfull \hbox (5.78654pt too wide) in paragraph at lines 219--219
  []|\T2A/cmr/bx/n/9 No.| 
  []
 
 
-Overfull \hbox (5.78654pt too wide) in paragraph at lines 257--257
+Overfull \hbox (5.78654pt too wide) in paragraph at lines 224--224
  []|\T2A/cmr/bx/n/9 No.| 
  []
 
-
-ignored: Infinite glue shrinkage found in box being split [18]
-ignored: Infinite glue shrinkage fo
-und in box being split [19] [20] [21] [22]
-Overfull \hbox (23.99762pt too wide) in paragraph at lines 346--348
-\T2A/cmr/m/n/12 and $\OMS/cmsy/m/n/12 E \OT1/cmr/m/n/12 = \OMS/cmsy/m/n/12 f[]\
-OML/cmm/m/it/12 ; []; []; []; []; []\OMS/cmsy/m/n/12 g$
+[17]
+ignored: Infinite glue shrinkage found in box being split [18] [19] [20] [21]
+Overfull \hbox (34.66927pt too wide) in paragraph at lines 315--317
+\T2A/cmr/m/n/12 where $\OMS/cmsy/m/n/12 E \OT1/cmr/m/n/12 = \OMS/cmsy/m/n/12 f[
+]\OML/cmm/m/it/12 ; []; []; []; []; []\OMS/cmsy/m/n/12 g$
  []
 
-[23] [24]) [25] (chapters/chapter02/main.tex [26]
+[22] [23]) (chapters/chapter02/main.tex [24]
 Chapter 2.
-[27
+[25
 
-] [28] [29]
-Overfull \hbox (161.21857pt too wide) in paragraph at lines 92--112
+] [26] [27] [28] [29] [30] [31] [32]
+Overfull \hbox (39.69403pt too wide) in paragraph at lines 185--205
  [][] 
  []
 
-[30]
-Underfull \hbox (badness 5431) in paragraph at lines 114--115
-[]\T2A/cmr/m/n/12 Three prop-er-ties of Ta-ble [][]2.2[][] have di-rect mod-ell
-ing im-pli-ca-tions. First,
- []
-
-[31] [32] [33] [34]
-Underfull \hbox (badness 10000) in paragraph at lines 240--241
-\T2A/cmr/m/n/12 Fine-tuned en-coders are con-strained by avail-able la-belled d
-ata: the
- []
-
-
-Underfull \hbox (badness 2042) in paragraph at lines 240--241
-\T2A/cmr/m/n/12 cum-vents this by ex-ploit-ing knowl-edge ac-quired dur-ing lar
-ge-scale pre-training.
- []
-
-
-Underfull \hbox (badness 1527) in paragraph at lines 250--252
-\T2A/cmr/m/n/12 where SYS de-fines the en-tity tax-on-omy and ex-trac-tion rule
-s in both Rus-sian
- []
-
-[35] [36] [37]
-Underfull \hbox (badness 7796) in paragraph at lines 315--316
-[]\T2A/cmr/bx/n/12 Orthographic: \T2A/cmr/m/it/12 is_digit\T2A/cmr/m/n/12 , \T2
-A/cmr/m/it/12 is_upper\T2A/cmr/m/n/12 , \T2A/cmr/m/it/12 is_mixed_script \T2A/c
-mr/m/n/12 (Cyril-lic + Latin),
- []
-
-[38] [39]
-Underfull \hbox (badness 10000) in paragraph at lines 394--395
-[]|\T2A/cmr/bx/n/12 Operational in-ter-pre-ta-
- []
-
-
-Underfull \hbox (badness 6842) in paragraph at lines 396--397
-[]|\T2A/cmr/m/n/12 Primary di-ag-nos-tic: per-for-
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 397--398
-[]|\T2A/cmr/m/n/12 Primary ag-gre-gate: equal
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 398--399
-[]|\T2A/cmr/m/n/12 Secondary ag-gre-gate:
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 398--399
-\T2A/cmr/m/n/12 throughput-weighted; dom-i-
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 400--401
-[]|\T2A/cmr/m/n/12 Misclassification pat-terns:
- []
-
-[40]) (chapters/chapter03/conclusion.tex [41]
+[33] [34] [35]) (chapters/chapter03/conclusion.tex [36]
 Chapter 3.
-[42
+[37
 
 ]
 
 Class memoir Warning: The material used in the headers is too large
 (28.99998pt) for the given head height (14.5pt), it is recommended to
 either increase the head height or redesign the header
-(in both cases you will find help in the memoir manual). on input line 25.
+(in both cases you will find help in the memoir manual). on input line 27.
 
 
+Overfull \vbox (14.49998pt too high) has occurred while \output is active []
+
+
+[38]
+Overfull \vbox (14.49998pt too high) has occurred while \output is active []
+
+
+[39]
+Overfull \vbox (14.49998pt too high) has occurred while \output is active []
+
+
+[40]
+Overfull \vbox (14.49998pt too high) has occurred while \output is active []
+
+
+[41]
+Underfull \hbox (badness 1810) in paragraph at lines 98--98
+[]\T2A/cmr/bx/n/14.4 ruBERT: re-sults and lim-i-ta-tions on Russian--Kazakh
+ []
+
+
+Overfull \vbox (14.49998pt too high) has occurred while \output is active []
+
+
+[42]
 Overfull \vbox (14.49998pt too high) has occurred while \output is active []
 
 
@@ -1911,11 +1861,6 @@ Overfull \vbox (14.49998pt too high) has occurred while \output is active []
 
 
 [44]
-Overfull \hbox (10.59694pt too wide) in paragraph at lines 55--76
- [][] 
- []
-
-
 Overfull \vbox (14.49998pt too high) has occurred while \output is active []
 
 
@@ -1924,21 +1869,10 @@ Overfull \vbox (14.49998pt too high) has occurred while \output is active []
 
 
 [46]
-Underfull \hbox (badness 3428) in paragraph at lines 122--123
-[]\T2A/cmr/m/n/12 The character-level Jac-card boundary-stability score of XLM-
-RoBERTa on
- []
-
-
 Overfull \vbox (14.49998pt too high) has occurred while \output is active []
 
 
 [47]
-Underfull \hbox (badness 1810) in paragraph at lines 127--127
-[]\T2A/cmr/bx/n/14.4 ruBERT: re-sults and lim-i-ta-tions on Russian--Kazakh
- []
-
-
 Overfull \vbox (14.49998pt too high) has occurred while \output is active []
 
 
@@ -1947,34 +1881,12 @@ Overfull \vbox (14.49998pt too high) has occurred while \output is active []
 
 
 [49]
-Overfull \vbox (14.49998pt too high) has occurred while \output is active []
-
-
-[50]
-Overfull \vbox (14.49998pt too high) has occurred while \output is active []
-
-
-[51]
-Underfull \hbox (badness 2119) in paragraph at lines 228--229
-\T2A/cmr/m/n/12 300-record sub-set and is the only sys-tem that achieves a non-
-zero score on
- []
-
-
-Overfull \vbox (14.49998pt too high) has occurred while \output is active []
-
-
-[52]
-Overfull \vbox (14.49998pt too high) has occurred while \output is active []
-
-
-[53]
-Underfull \hbox (badness 2384) in paragraph at lines 279--280
+Underfull \hbox (badness 2384) in paragraph at lines 251--252
 []|\T2A/cmr/m/n/12 quantifies value of fine-tuning over pre-
  []
 
 
-Overfull \hbox (13.17192pt too wide) in paragraph at lines 272--282
+Overfull \hbox (13.17192pt too wide) in paragraph at lines 244--254
  [][] 
  []
 
@@ -1982,30 +1894,42 @@ Overfull \hbox (13.17192pt too wide) in paragraph at lines 272--282
 Overfull \vbox (14.49998pt too high) has occurred while \output is active []
 
 
-[54]
-<chapters/chapter03/figures/macrobar.png, id=990, 715.11165pt x 422.7795pt>
-File: chapters/chapter03/figures/macrobar.png Graphic file (type png)
-<use chapters/chapter03/figures/macrobar.png>
-Package pdftex.def Info: chapters/chapter03/figures/macrobar.png  used on input
- line 290.
-(pdftex.def)             Requested size: 380.80273pt x 225.13649pt.
+[50]
+<chapters/chapter03/figures/per_class_f1.png, id=888, 858.20625pt x 424.2249pt>
 
+File: chapters/chapter03/figures/per_class_f1.png Graphic file (type png)
+<use chapters/chapter03/figures/per_class_f1.png>
+Package pdftex.def Info: chapters/chapter03/figures/per_class_f1.png  used on i
+nput line 286.
+(pdftex.def)             Requested size: 425.59863pt x 210.38359pt.
+
+Overfull \vbox (14.49998pt too high) has occurred while \output is active []
+
+
+[51]
+Overfull \vbox (14.49998pt too high) has occurred while \output is active []
+
+
+[52 <./chapters/chapter03/figures/per_class_f1.png>]
+Overfull \vbox (14.49998pt too high) has occurred while \output is active []
+
+
+[53]
+Overfull \vbox (14.49998pt too high) has occurred while \output is active []
+
+
+[54]
 Overfull \vbox (14.49998pt too high) has occurred while \output is active []
 
 
 [55]
+LaTeX Font Info:    Font shape `T2A/cmtt/bx/n' in size <14.4> not available
+(Font)              Font shape `T2A/cmtt/m/n' tried instead on input line 355.
+
 Overfull \vbox (14.49998pt too high) has occurred while \output is active []
 
 
-[56 <./chapters/chapter03/figures/macrobar.png>]
-<chapters/chapter03/figures/per_class_f1.png, id=1009, 858.20625pt x 424.2249pt
->
-File: chapters/chapter03/figures/per_class_f1.png Graphic file (type png)
-<use chapters/chapter03/figures/per_class_f1.png>
-Package pdftex.def Info: chapters/chapter03/figures/per_class_f1.png  used on i
-nput line 355.
-(pdftex.def)             Requested size: 425.59863pt x 210.38359pt.
-
+[56]
 Overfull \vbox (14.49998pt too high) has occurred while \output is active []
 
 
@@ -2013,14 +1937,11 @@ Overfull \vbox (14.49998pt too high) has occurred while \output is active []
 Overfull \vbox (14.49998pt too high) has occurred while \output is active []
 
 
-[58 <./chapters/chapter03/figures/per_class_f1.png>]
+[58]
 Overfull \vbox (14.49998pt too high) has occurred while \output is active []
 
 
 [59]
-LaTeX Font Info:    Font shape `T2A/cmtt/bx/n' in size <14.4> not available
-(Font)              Font shape `T2A/cmtt/m/n' tried instead on input line 394.
-
 Overfull \vbox (14.49998pt too high) has occurred while \output is active []
 
 
@@ -2028,44 +1949,28 @@ Overfull \vbox (14.49998pt too high) has occurred while \output is active []
 Overfull \vbox (14.49998pt too high) has occurred while \output is active []
 
 
-[61]
+[61])
 Overfull \vbox (14.49998pt too high) has occurred while \output is active []
 
 
-[62]
+[62] (chapters/chapter04/conclusion.tex
 Overfull \vbox (14.49998pt too high) has occurred while \output is active []
 
 
 [63]
-Overfull \vbox (14.49998pt too high) has occurred while \output is active []
-
-
-[64]
-Overfull \vbox (14.49998pt too high) has occurred while \output is active []
-
-
-[65])
-Overfull \vbox (14.49998pt too high) has occurred while \output is active []
-
-
-[66] (chapters/chapter04/conclusion.tex
-Overfull \vbox (14.49998pt too high) has occurred while \output is active []
-
-
-[67]
 Chapter 4.
-[68
+[64
 
-]) [69] (memoirthesis.bbl [70
+]) [65] [66] (memoirthesis.bbl [67
 
 
-] [71]
-Underfull \hbox (badness 4001) in paragraph at lines 146--148
+] [68]
+Underfull \hbox (badness 4001) in paragraph at lines 140--142
 []\T2A/cmr/m/it/12 Journal of King Saud Uni-ver-sity -- Com-puter and In-for-ma
 -tion Sci-ences\T2A/cmr/m/n/12 ,
  []
 
-[72])
+[69])
 
 Class memoir Warning: The material used in the headers is too large
 (28.99998pt) for the given head height (14.5pt), it is recommended to
@@ -2073,7 +1978,7 @@ either increase the head height or redesign the header
 (in both cases you will find help in the memoir manual). on input line 207.
 
 No complaints by nag.
-[73]
+[70]
 \tf@lot=\write6
 \openout6 = `memoirthesis.lot'.
 
@@ -2089,61 +1994,58 @@ LaTeX2e <2025-11-01>
 L3 programming layer <2020/03/25>
  ***********
 Package rerunfilecheck Info: File `memoirthesis.out' has not changed.
-(rerunfilecheck)             Checksum: 00FEC3F8FCF1E0C9E8349ABB51543783;19129.
+(rerunfilecheck)             Checksum: 58D73AF3CC933CBFF27CF6BD88A687AA;15441.
  ) 
 Here is how much of TeX's memory you used:
- 35068 strings out of 467691
- 626679 string characters out of 5414503
- 1237996 words of memory out of 5000000
- 63224 multiletter control sequences out of 15000+600000
- 662656 words of font info for 131 fonts, out of 8000000 for 9000
+ 34955 strings out of 467691
+ 624644 string characters out of 5414503
+ 1236257 words of memory out of 5000000
+ 63154 multiletter control sequences out of 15000+600000
+ 659558 words of font info for 119 fonts, out of 8000000 for 9000
  1141 hyphenation exceptions out of 8191
- 85i,14n,131p,2378b,772s stack positions out of 10000i,1000n,20000p,200000b,200000s
+ 85i,13n,131p,2737b,770s stack positions out of 10000i,1000n,20000p,200000b,200000s
  <C:\Users\Agonia\AppData\Local\MiKTeX\fonts/pk/ljfour/lh/lh-t2a/dpi600\latt1
 440.pk> <C:\Users\Agonia\AppData\Local\MiKTeX\fonts/pk/ljfour/lh/lh-t2a/dpi600\
-larm1000.pk> <C:\Users\Agonia\AppData\Local\MiKTeX\fonts/pk/ljfour/lh/lh-t2a/dp
-i600\latt1095.pk> <C:\Users\Agonia\AppData\Local\MiKTeX\fonts/pk/ljfour/lh/lh-t
-2a/dpi600\larm0600.pk> <C:\Users\Agonia\AppData\Local\MiKTeX\fonts/pk/ljfour/lh
-/lh-t2a/dpi600\lati1000.pk> <C:\Users\Agonia\AppData\Local\MiKTeX\fonts/pk/ljfo
-ur/lh/lh-t2a/dpi600\larm0900.pk> <C:\Users\Agonia\AppData\Local\MiKTeX\fonts/pk
-/ljfour/lh/lh-t2a/dpi600\labx0900.pk> <C:\Users\Agonia\AppData\Local\MiKTeX\fon
-ts/pk/ljfour/lh/lh-t2a/dpi600\larm0800.pk> <C:\Users\Agonia\AppData\Local\MiKTe
-X\fonts/pk/ljfour/lh/lh-t2a/dpi600\labx1440.pk> <C:\Users\Agonia\AppData\Local\
-MiKTeX\fonts/pk/ljfour/jknappen/ec/dpi600\tcrm1200.pk> <C:\Users\Agonia\AppData
-\Local\MiKTeX\fonts/pk/ljfour/lh/lh-t2a/dpi600\labx1728.pk> <C:\Users\Agonia\Ap
-pData\Local\MiKTeX\fonts/pk/ljfour/lh/lh-t2a/dpi600\lacc1095.pk> <C:\Users\Agon
-ia\AppData\Local\MiKTeX\fonts/pk/ljfour/lh/lh-t2a/dpi600\lati1200.pk> <C:\Users
-\Agonia\AppData\Local\MiKTeX\fonts/pk/ljfour/lh/lh-t2a/dpi600\labx1200.pk> <C:\
-Users\Agonia\AppData\Local\MiKTeX\fonts/pk/ljfour/lh/lh-t2a/dpi600\laxc1200.pk>
- <C:\Users\Agonia\AppData\Local\MiKTeX\fonts/pk/ljfour/lh/lh-t2a/dpi600\lacc120
-0.pk> <C:\Users\Agonia\AppData\Local\MiKTeX\fonts/pk/ljfour/lh/lh-t2a/dpi600\la
-rm1095.pk> <C:\Users\Agonia\AppData\Local\MiKTeX\fonts/pk/ljfour/lh/lh-t2a/dpi6
-00\labx1095.pk> <C:\Users\Agonia\AppData\Local\MiKTeX\fonts/pk/ljfour/lh/lh-t2a
-/dpi600\latt1200.pk> <C:\Users\Agonia\AppData\Local\MiKTeX\fonts/pk/ljfour/lh/l
-h-t2a/dpi600\labx2488.pk> <C:\Users\Agonia\AppData\Local\MiKTeX\fonts/pk/ljfour
-/lh/lh-t2a/dpi600\larm1200.pk> <C:\Users\Agonia\AppData\Local\MiKTeX\fonts/pk/l
-jfour/lh/lh-t2a/dpi600\lacc1440.pk> <C:\Users\Agonia\AppData\Local\MiKTeX\fonts
-/pk/ljfour/lh/lh-t2a/dpi600\larm1440.pk> <C:\Users\Agonia\AppData\Local\MiKTeX\
-fonts/pk/ljfour/lh/lh-t2a/dpi600\larm2074.pk><C:/Users/Agonia/AppData/Local/Pro
-grams/MiKTeX/fonts/type1/public/amsfonts/cm/cmbx12.pfb><C:/Users/Agonia/AppData
-/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmex10.pfb><C:/Users/Agon
-ia/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmmi10.pfb><C:/
-Users/Agonia/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmmi1
-2.pfb><C:/Users/Agonia/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfont
-s/cm/cmmi6.pfb><C:/Users/Agonia/AppData/Local/Programs/MiKTeX/fonts/type1/publi
-c/amsfonts/cm/cmmi8.pfb><C:/Users/Agonia/AppData/Local/Programs/MiKTeX/fonts/ty
-pe1/public/amsfonts/cm/cmr10.pfb><C:/Users/Agonia/AppData/Local/Programs/MiKTeX
-/fonts/type1/public/amsfonts/cm/cmr12.pfb><C:/Users/Agonia/AppData/Local/Progra
-ms/MiKTeX/fonts/type1/public/amsfonts/cm/cmr8.pfb><C:/Users/Agonia/AppData/Loca
-l/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmsy10.pfb><C:/Users/Agonia/Ap
-pData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmsy7.pfb><C:/Users/
-Agonia/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmsy8.pfb><
-C:/Users/Agonia/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cm
-sy9.pfb><C:/Users/Agonia/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfo
-nts/symbols/msbm10.pfb>
-Output written on memoirthesis.pdf (82 pages, 1004815 bytes).
+latt1095.pk> <C:\Users\Agonia\AppData\Local\MiKTeX\fonts/pk/ljfour/lh/lh-t2a/dp
+i600\lati1000.pk> <C:\Users\Agonia\AppData\Local\MiKTeX\fonts/pk/ljfour/lh/lh-t
+2a/dpi600\larm0900.pk> <C:\Users\Agonia\AppData\Local\MiKTeX\fonts/pk/ljfour/lh
+/lh-t2a/dpi600\labx0900.pk> <C:\Users\Agonia\AppData\Local\MiKTeX\fonts/pk/ljfo
+ur/lh/lh-t2a/dpi600\labx1440.pk> <C:\Users\Agonia\AppData\Local\MiKTeX\fonts/pk
+/ljfour/lh/lh-t2a/dpi600\larm0800.pk> <C:\Users\Agonia\AppData\Local\MiKTeX\fon
+ts/pk/ljfour/jknappen/ec/dpi600\tcrm1200.pk> <C:\Users\Agonia\AppData\Local\MiK
+TeX\fonts/pk/ljfour/lh/lh-t2a/dpi600\lati1200.pk> <C:\Users\Agonia\AppData\Loca
+l\MiKTeX\fonts/pk/ljfour/lh/lh-t2a/dpi600\labx1728.pk> <C:\Users\Agonia\AppData
+\Local\MiKTeX\fonts/pk/ljfour/lh/lh-t2a/dpi600\lacc1095.pk> <C:\Users\Agonia\Ap
+pData\Local\MiKTeX\fonts/pk/ljfour/lh/lh-t2a/dpi600\labx1200.pk> <C:\Users\Agon
+ia\AppData\Local\MiKTeX\fonts/pk/ljfour/lh/lh-t2a/dpi600\laxc1200.pk> <C:\Users
+\Agonia\AppData\Local\MiKTeX\fonts/pk/ljfour/lh/lh-t2a/dpi600\lacc1200.pk> <C:\
+Users\Agonia\AppData\Local\MiKTeX\fonts/pk/ljfour/lh/lh-t2a/dpi600\larm1095.pk>
+ <C:\Users\Agonia\AppData\Local\MiKTeX\fonts/pk/ljfour/lh/lh-t2a/dpi600\labx109
+5.pk> <C:\Users\Agonia\AppData\Local\MiKTeX\fonts/pk/ljfour/lh/lh-t2a/dpi600\la
+tt1200.pk> <C:\Users\Agonia\AppData\Local\MiKTeX\fonts/pk/ljfour/lh/lh-t2a/dpi6
+00\labx2488.pk> <C:\Users\Agonia\AppData\Local\MiKTeX\fonts/pk/ljfour/lh/lh-t2a
+/dpi600\larm1200.pk> <C:\Users\Agonia\AppData\Local\MiKTeX\fonts/pk/ljfour/lh/l
+h-t2a/dpi600\lacc1440.pk> <C:\Users\Agonia\AppData\Local\MiKTeX\fonts/pk/ljfour
+/lh/lh-t2a/dpi600\larm1440.pk> <C:\Users\Agonia\AppData\Local\MiKTeX\fonts/pk/l
+jfour/lh/lh-t2a/dpi600\larm2074.pk><C:/Users/Agonia/AppData/Local/Programs/MiKT
+eX/fonts/type1/public/amsfonts/cm/cmbx12.pfb><C:/Users/Agonia/AppData/Local/Pro
+grams/MiKTeX/fonts/type1/public/amsfonts/cm/cmex10.pfb><C:/Users/Agonia/AppData
+/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmmi10.pfb><C:/Users/Agon
+ia/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmmi12.pfb><C:/
+Users/Agonia/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmmi6
+.pfb><C:/Users/Agonia/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts
+/cm/cmmi8.pfb><C:/Users/Agonia/AppData/Local/Programs/MiKTeX/fonts/type1/public
+/amsfonts/cm/cmr10.pfb><C:/Users/Agonia/AppData/Local/Programs/MiKTeX/fonts/typ
+e1/public/amsfonts/cm/cmr12.pfb><C:/Users/Agonia/AppData/Local/Programs/MiKTeX/
+fonts/type1/public/amsfonts/cm/cmr8.pfb><C:/Users/Agonia/AppData/Local/Programs
+/MiKTeX/fonts/type1/public/amsfonts/cm/cmsy10.pfb><C:/Users/Agonia/AppData/Loca
+l/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmsy8.pfb><C:/Users/Agonia/App
+Data/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmsy9.pfb><C:/Users/A
+gonia/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/symbols/msbm10.
+pfb>
+Output written on memoirthesis.pdf (79 pages, 870958 bytes).
 PDF statistics:
- 2225 PDF objects out of 2487 (max. 8388607)
- 262 named destinations out of 1000 (max. 500000)
- 23660 words of extra memory for PDF output out of 24883 (max. 10000000)
+ 2057 PDF objects out of 2073 (max. 8388607)
+ 224 named destinations out of 1000 (max. 500000)
+ 21031 words of extra memory for PDF output out of 24883 (max. 10000000)
 
