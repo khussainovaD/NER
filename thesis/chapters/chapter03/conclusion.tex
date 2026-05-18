@@ -253,6 +253,7 @@ Frozen XLM-R linear probe      & 0.327 & quantifies value of fine-tuning over pr
 \end{tabular}
 \end{table}
 
+
 Three conclusions can be drawn from this. Firstly, the results of the MFC baseline confirm the "diagnostic" warning issued in Section~\ref{sec:annotation}; an MFC model which always predicts \texttt{O} for each word achieves a token-level accuracy of $0.852$ and therefore produces no macro $F_1$. Secondly, the macro $F_1$ produced by the regex model is significantly higher than that achieved by the MFC model at $0.184$. However, this is solely due to the identification of \texttt{ROUTE\_NUM}, \texttt{BUS\_ID}, and \texttt{PLATE\_NUM}. As such, the regex model does not contribute anything to the identification of the three toponym categories which account for most of the operational utility of the system. Lastly, the difference between the macro $F_1$ of the fine-tuned version of the XLM-R ($0.539$), and its frozen-probe counterpart ($0.327$) provides quantitative evidence for the effect of fine-tuning on the task specific representation of contextual information. Specifically, approximately $0.21$ macro $F_1$ (or 39\,\% of the fine-tuned model's macro $F_1$) is attributed to the task specific adaptation of the contextual representations generated using fine-tuning and the remaining $61$\,\% is attributed to the representations provided by the pre-training process itself. Therefore, empirical support has been established for the role of the frozen-probe baseline in providing diagnostics related to the pre-training process of contextual representations anticipated in Section~\ref{sec:baselines}.
 
 % ─────────────────────────────────────────────────────────────────────────────
@@ -260,7 +261,14 @@ Three conclusions can be drawn from this. Firstly, the results of the MFC baseli
 \label{sec:comparison}
 % ─────────────────────────────────────────────────────────────────────────────
 
-This section assesses how the four top-performing pipelines compare to each other over five metrics: average-quality classification, behavior per category, robustness to the "rare" categories (i.e., categories with very few data points), computational cost of inference, and deployment complexity. The total results for the five metrics are combined in Table~\ref{tab:final} and illustrated graphically in Figure~\ref{fig:f1bar}.
+This section assesses how the four top-performing pipelines compare to each other over five metrics: average-quality classification, behavior per category, robustness to the "rare" categories (i.e., categories with very few data points), computational cost of inference, and deployment complexity. A high-level overview of the four primary approaches relative to the four baselines is given in Figure~\ref{fig:macrobar}, which positions every system on a single macro-$F_1$ axis. The numerical figures underlying this overview are consolidated in Table~\ref{tab:final}, and the per-class breakdown is illustrated in Figure~\ref{fig:f1bar}.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.85\textwidth]{figures/macrobar.png}
+\caption{Macro-averaged $F_1$ on the test partition across the four primary models and the four reference baselines. The dashed horizontal line marks the operational acceptance threshold of $0.50$ macro $F_1$ implied by the requirements of Section~\ref{sec:requirements}. Three observations stand out: Qwen2.5 is the only system that clears the threshold by a substantial margin, the encoder family clusters in the $0.5$--$0.55$ range, and ruBERT and the CRF baseline fall below the threshold despite very different architectural assumptions.}
+\label{fig:macrobar}
+\end{figure}
 
 \begin{table}[H]
 \centering
