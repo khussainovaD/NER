@@ -49,23 +49,23 @@
 \contentsline {subsection}{\numberline {3.2.4}Qwen2.5 LLM: results and analysis of few-shot prompting behaviour}{47}{subsection.3.2.4}%
 \contentsline {section}{\numberline {3.3}Baseline results}{50}{section.3.3}%
 \contentsline {section}{\numberline {3.4}Comparative analysis of the four approaches}{51}{section.3.4}%
-\contentsline {subsection}{\numberline {3.4.1}Aggregate quality}{52}{subsection.3.4.1}%
-\contentsline {subsection}{\numberline {3.4.2}Per-class behaviour}{53}{subsection.3.4.2}%
-\contentsline {subsection}{\numberline {3.4.3}Robustness on rare classes}{54}{subsection.3.4.3}%
-\contentsline {subsection}{\numberline {3.4.4}Inference cost and deployment complexity}{55}{subsection.3.4.4}%
-\contentsline {subsection}{\numberline {3.4.5}Synthesis}{55}{subsection.3.4.5}%
-\contentsline {section}{\numberline {3.5}Analysis of challenging cases}{55}{section.3.5}%
-\contentsline {subsection}{\numberline {3.5.1}Extremely rare entities: \texttt {STREET\_INTERSECTION}}{56}{subsection.3.5.1}%
-\contentsline {subsection}{\numberline {3.5.2}Russian--Kazakh code-switching}{56}{subsection.3.5.2}%
-\contentsline {subsection}{\numberline {3.5.3}Noisy informal input}{57}{subsection.3.5.3}%
-\contentsline {subsection}{\numberline {3.5.4}Boundary instability on multi-word entities}{57}{subsection.3.5.4}%
-\contentsline {subsection}{\numberline {3.5.5}Confusion-axis analysis}{58}{subsection.3.5.5}%
-\contentsline {section}{\numberline {3.6}Selection of the optimal model and integration into the CTS pipeline}{59}{section.3.6}%
-\contentsline {subsection}{\numberline {3.6.1}Operational requirements revisited}{59}{subsection.3.6.1}%
-\contentsline {subsection}{\numberline {3.6.2}Decision framework}{60}{subsection.3.6.2}%
-\contentsline {subsection}{\numberline {3.6.3}Recommended deployment: hybrid pipeline}{60}{subsection.3.6.3}%
-\contentsline {subsection}{\numberline {3.6.4}Integration with the CTS complaint system}{61}{subsection.3.6.4}%
-\contentsline {subsection}{\numberline {3.6.5}Limitations of the recommended deployment}{62}{subsection.3.6.5}%
-\contentsline {subsection}{\numberline {3.6.6}Summary}{62}{subsection.3.6.6}%
-\contentsline {chapter}{\chapternumberline {4}Conclusion}{64}{chapter.4}%
-\contentsline {chapter}{Bibliography}{67}{chapter*.31}%
+\contentsline {subsection}{\numberline {3.4.1}Aggregate quality}{53}{subsection.3.4.1}%
+\contentsline {subsection}{\numberline {3.4.2}Per-class behaviour}{54}{subsection.3.4.2}%
+\contentsline {subsection}{\numberline {3.4.3}Robustness on rare classes}{55}{subsection.3.4.3}%
+\contentsline {subsection}{\numberline {3.4.4}Inference cost and deployment complexity}{56}{subsection.3.4.4}%
+\contentsline {subsection}{\numberline {3.4.5}Synthesis}{56}{subsection.3.4.5}%
+\contentsline {section}{\numberline {3.5}Analysis of challenging cases}{56}{section.3.5}%
+\contentsline {subsection}{\numberline {3.5.1}Extremely rare entities: \texttt {STREET\_INTERSECTION}}{57}{subsection.3.5.1}%
+\contentsline {subsection}{\numberline {3.5.2}Russian--Kazakh code-switching}{57}{subsection.3.5.2}%
+\contentsline {subsection}{\numberline {3.5.3}Noisy informal input}{58}{subsection.3.5.3}%
+\contentsline {subsection}{\numberline {3.5.4}Boundary instability on multi-word entities}{58}{subsection.3.5.4}%
+\contentsline {subsection}{\numberline {3.5.5}Confusion-axis analysis}{59}{subsection.3.5.5}%
+\contentsline {section}{\numberline {3.6}Selection of the optimal model and integration into the CTS pipeline}{60}{section.3.6}%
+\contentsline {subsection}{\numberline {3.6.1}Operational requirements revisited}{60}{subsection.3.6.1}%
+\contentsline {subsection}{\numberline {3.6.2}Decision framework}{61}{subsection.3.6.2}%
+\contentsline {subsection}{\numberline {3.6.3}Recommended deployment: hybrid pipeline}{61}{subsection.3.6.3}%
+\contentsline {subsection}{\numberline {3.6.4}Integration with the CTS complaint system}{62}{subsection.3.6.4}%
+\contentsline {subsection}{\numberline {3.6.5}Limitations of the recommended deployment}{63}{subsection.3.6.5}%
+\contentsline {subsection}{\numberline {3.6.6}Summary}{63}{subsection.3.6.6}%
+\contentsline {chapter}{\chapternumberline {4}Conclusion}{65}{chapter.4}%
+\contentsline {chapter}{Bibliography}{68}{chapter*.32}%

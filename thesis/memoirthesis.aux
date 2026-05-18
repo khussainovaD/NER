@@ -231,60 +231,62 @@
 \newlabel{tab:baselines}{{3.6}{50}{Baseline results on the test partition}{table.caption.23}{}}
 \@writefile{toc}{\contentsline {section}{\numberline {3.4}Comparative analysis of the four approaches}{51}{section.3.4}\protected@file@percent }
 \newlabel{sec:comparison}{{3.4}{51}{Comparative analysis of the four approaches}{section.3.4}{}}
-\@writefile{lot}{\contentsline {table}{\numberline {3.7}{\ignorespaces Final comparison of the four primary approaches on the test partition. Throughput $\rho $ is the average number of records processed per second on a Tesla~T4 GPU (encoders) or Ollama CPU runtime (Qwen2.5). For Qwen2.5, macro figures are computed on the 300-record evaluation subset; for the encoders, on the full 825-record test set.}}{51}{table.caption.24}\protected@file@percent }
-\newlabel{tab:final}{{3.7}{51}{Final comparison of the four primary approaches on the test partition. Throughput $\rho $ is the average number of records processed per second on a Tesla~T4 GPU (encoders) or Ollama CPU runtime (Qwen2.5). For Qwen2.5, macro figures are computed on the 300-record evaluation subset; for the encoders, on the full 825-record test set}{table.caption.24}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {3.1}{\ignorespaces Macro-averaged $F_1$ on the test partition across the four primary models and the four reference baselines. The dashed horizontal line marks the operational acceptance threshold of $0.50$ macro $F_1$ implied by the requirements of Section~\ref {sec:requirements}. Three observations stand out: Qwen2.5 is the only system that clears the threshold by a substantial margin, the encoder family clusters in the $0.5$--$0.55$ range, and ruBERT and the CRF baseline fall below the threshold despite very different architectural assumptions.}}{52}{figure.caption.24}\protected@file@percent }
+\newlabel{fig:macrobar}{{3.1}{52}{Macro-averaged $F_1$ on the test partition across the four primary models and the four reference baselines. The dashed horizontal line marks the operational acceptance threshold of $0.50$ macro $F_1$ implied by the requirements of Section~\ref {sec:requirements}. Three observations stand out: Qwen2.5 is the only system that clears the threshold by a substantial margin, the encoder family clusters in the $0.5$--$0.55$ range, and ruBERT and the CRF baseline fall below the threshold despite very different architectural assumptions}{figure.caption.24}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {3.7}{\ignorespaces Final comparison of the four primary approaches on the test partition. Throughput $\rho $ is the average number of records processed per second on a Tesla~T4 GPU (encoders) or Ollama CPU runtime (Qwen2.5). For Qwen2.5, macro figures are computed on the 300-record evaluation subset; for the encoders, on the full 825-record test set.}}{52}{table.caption.25}\protected@file@percent }
+\newlabel{tab:final}{{3.7}{52}{Final comparison of the four primary approaches on the test partition. Throughput $\rho $ is the average number of records processed per second on a Tesla~T4 GPU (encoders) or Ollama CPU runtime (Qwen2.5). For Qwen2.5, macro figures are computed on the 300-record evaluation subset; for the encoders, on the full 825-record test set}{table.caption.25}{}}
 \citation{keraghel2024survey,yang2024qwen}
-\@writefile{lof}{\contentsline {figure}{\numberline {3.1}{\ignorespaces Per-class entity-level $F_1$ across the four primary approaches. Each group of four bars corresponds to one entity type; \texttt  {ROUTE\_NUM} is essentially saturated by all multilingual systems, while \texttt  {STREET\_INTERSECTION} is detected only by Qwen2.5.}}{52}{figure.caption.25}\protected@file@percent }
-\newlabel{fig:f1bar}{{3.1}{52}{Per-class entity-level $F_1$ across the four primary approaches. Each group of four bars corresponds to one entity type; \texttt {ROUTE\_NUM} is essentially saturated by all multilingual systems, while \texttt {STREET\_INTERSECTION} is detected only by Qwen2.5}{figure.caption.25}{}}
-\@writefile{toc}{\contentsline {subsection}{\numberline {3.4.1}Aggregate quality}{52}{subsection.3.4.1}\protected@file@percent }
-\newlabel{sec:agg_quality}{{3.4.1}{52}{Aggregate quality}{subsection.3.4.1}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {3.2}{\ignorespaces Per-class entity-level $F_1$ across the four primary approaches. Each group of four bars corresponds to one entity type; \texttt  {ROUTE\_NUM} is essentially saturated by all multilingual systems, while \texttt  {STREET\_INTERSECTION} is detected only by Qwen2.5.}}{53}{figure.caption.26}\protected@file@percent }
+\newlabel{fig:f1bar}{{3.2}{53}{Per-class entity-level $F_1$ across the four primary approaches. Each group of four bars corresponds to one entity type; \texttt {ROUTE\_NUM} is essentially saturated by all multilingual systems, while \texttt {STREET\_INTERSECTION} is detected only by Qwen2.5}{figure.caption.26}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {3.4.1}Aggregate quality}{53}{subsection.3.4.1}\protected@file@percent }
+\newlabel{sec:agg_quality}{{3.4.1}{53}{Aggregate quality}{subsection.3.4.1}{}}
 \citation{keraghel2024survey,yang2023survey}
-\@writefile{toc}{\contentsline {subsection}{\numberline {3.4.2}Per-class behaviour}{53}{subsection.3.4.2}\protected@file@percent }
-\newlabel{sec:per_class_compare}{{3.4.2}{53}{Per-class behaviour}{subsection.3.4.2}{}}
-\@writefile{lot}{\contentsline {table}{\numberline {3.8}{\ignorespaces Per-class $F_1$ across the four primary approaches. Highest score per row is in bold.}}{53}{table.caption.26}\protected@file@percent }
-\newlabel{tab:per_class_compare}{{3.8}{53}{Per-class $F_1$ across the four primary approaches. Highest score per row is in bold}{table.caption.26}{}}
-\@writefile{toc}{\contentsline {subsection}{\numberline {3.4.3}Robustness on rare classes}{54}{subsection.3.4.3}\protected@file@percent }
-\newlabel{sec:rare_class_robustness}{{3.4.3}{54}{Robustness on rare classes}{subsection.3.4.3}{}}
-\@writefile{toc}{\contentsline {subsection}{\numberline {3.4.4}Inference cost and deployment complexity}{55}{subsection.3.4.4}\protected@file@percent }
-\newlabel{sec:cost_deployment}{{3.4.4}{55}{Inference cost and deployment complexity}{subsection.3.4.4}{}}
-\@writefile{toc}{\contentsline {subsection}{\numberline {3.4.5}Synthesis}{55}{subsection.3.4.5}\protected@file@percent }
-\newlabel{sec:cross_model_synthesis}{{3.4.5}{55}{Synthesis}{subsection.3.4.5}{}}
-\@writefile{toc}{\contentsline {section}{\numberline {3.5}Analysis of challenging cases}{55}{section.3.5}\protected@file@percent }
-\newlabel{sec:hard_cases}{{3.5}{55}{Analysis of challenging cases}{section.3.5}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {3.4.2}Per-class behaviour}{54}{subsection.3.4.2}\protected@file@percent }
+\newlabel{sec:per_class_compare}{{3.4.2}{54}{Per-class behaviour}{subsection.3.4.2}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {3.8}{\ignorespaces Per-class $F_1$ across the four primary approaches. Highest score per row is in bold.}}{54}{table.caption.27}\protected@file@percent }
+\newlabel{tab:per_class_compare}{{3.8}{54}{Per-class $F_1$ across the four primary approaches. Highest score per row is in bold}{table.caption.27}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {3.4.3}Robustness on rare classes}{55}{subsection.3.4.3}\protected@file@percent }
+\newlabel{sec:rare_class_robustness}{{3.4.3}{55}{Robustness on rare classes}{subsection.3.4.3}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {3.4.4}Inference cost and deployment complexity}{56}{subsection.3.4.4}\protected@file@percent }
+\newlabel{sec:cost_deployment}{{3.4.4}{56}{Inference cost and deployment complexity}{subsection.3.4.4}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {3.4.5}Synthesis}{56}{subsection.3.4.5}\protected@file@percent }
+\newlabel{sec:cross_model_synthesis}{{3.4.5}{56}{Synthesis}{subsection.3.4.5}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {3.5}Analysis of challenging cases}{56}{section.3.5}\protected@file@percent }
+\newlabel{sec:hard_cases}{{3.5}{56}{Analysis of challenging cases}{section.3.5}{}}
 \citation{conneau2020xlmr}
 \citation{iqbal2024multilingual}
-\@writefile{toc}{\contentsline {subsection}{\numberline {3.5.1}Extremely rare entities: \texttt  {STREET\_INTERSECTION}}{56}{subsection.3.5.1}\protected@file@percent }
-\newlabel{sec:hard_intersection}{{3.5.1}{56}{Extremely rare entities: \texttt {STREET\_INTERSECTION}}{subsection.3.5.1}{}}
-\@writefile{toc}{\contentsline {subsection}{\numberline {3.5.2}Russian--Kazakh code-switching}{56}{subsection.3.5.2}\protected@file@percent }
-\newlabel{sec:hard_codeswitch}{{3.5.2}{56}{Russian--Kazakh code-switching}{subsection.3.5.2}{}}
-\@writefile{toc}{\contentsline {subsection}{\numberline {3.5.3}Noisy informal input}{57}{subsection.3.5.3}\protected@file@percent }
-\newlabel{sec:hard_noisy}{{3.5.3}{57}{Noisy informal input}{subsection.3.5.3}{}}
-\@writefile{toc}{\contentsline {subsection}{\numberline {3.5.4}Boundary instability on multi-word entities}{57}{subsection.3.5.4}\protected@file@percent }
-\newlabel{sec:boundary_drift}{{3.5.4}{57}{Boundary instability on multi-word entities}{subsection.3.5.4}{}}
-\@writefile{lot}{\contentsline {table}{\numberline {3.9}{\ignorespaces Boundary stability (mean character-level Jaccard, Equation~\eqref  {eq:jaccard}, over type-matched overlapping span pairs).}}{58}{table.caption.27}\protected@file@percent }
-\newlabel{tab:jaccard}{{3.9}{58}{Boundary stability (mean character-level Jaccard, Equation~\eqref {eq:jaccard}, over type-matched overlapping span pairs)}{table.caption.27}{}}
-\@writefile{toc}{\contentsline {subsection}{\numberline {3.5.5}Confusion-axis analysis}{58}{subsection.3.5.5}\protected@file@percent }
-\newlabel{sec:confusion_axes}{{3.5.5}{58}{Confusion-axis analysis}{subsection.3.5.5}{}}
-\@writefile{lot}{\contentsline {table}{\numberline {3.10}{\ignorespaces Confusion rates on the two diagnostic axes (token-level). Rows show the percentage of gold tokens of the source class that the model labels as the destination class.}}{58}{table.caption.28}\protected@file@percent }
-\newlabel{tab:confusion_axes}{{3.10}{58}{Confusion rates on the two diagnostic axes (token-level). Rows show the percentage of gold tokens of the source class that the model labels as the destination class}{table.caption.28}{}}
-\@writefile{toc}{\contentsline {section}{\numberline {3.6}Selection of the optimal model and integration into the CTS pipeline}{59}{section.3.6}\protected@file@percent }
-\newlabel{sec:integration}{{3.6}{59}{Selection of the optimal model and integration into the CTS pipeline}{section.3.6}{}}
-\@writefile{toc}{\contentsline {subsection}{\numberline {3.6.1}Operational requirements revisited}{59}{subsection.3.6.1}\protected@file@percent }
-\newlabel{sec:op_requirements_revisited}{{3.6.1}{59}{Operational requirements revisited}{subsection.3.6.1}{}}
-\@writefile{toc}{\contentsline {subsection}{\numberline {3.6.2}Decision framework}{60}{subsection.3.6.2}\protected@file@percent }
-\newlabel{sec:decision_framework}{{3.6.2}{60}{Decision framework}{subsection.3.6.2}{}}
-\@writefile{toc}{\contentsline {subsection}{\numberline {3.6.3}Recommended deployment: hybrid pipeline}{60}{subsection.3.6.3}\protected@file@percent }
-\newlabel{sec:hybrid_pipeline}{{3.6.3}{60}{Recommended deployment: hybrid pipeline}{subsection.3.6.3}{}}
-\@writefile{toc}{\contentsline {subsection}{\numberline {3.6.4}Integration with the CTS complaint system}{61}{subsection.3.6.4}\protected@file@percent }
-\newlabel{sec:cts_integration}{{3.6.4}{61}{Integration with the CTS complaint system}{subsection.3.6.4}{}}
-\@writefile{toc}{\contentsline {subsection}{\numberline {3.6.5}Limitations of the recommended deployment}{62}{subsection.3.6.5}\protected@file@percent }
-\newlabel{sec:deployment_limitations}{{3.6.5}{62}{Limitations of the recommended deployment}{subsection.3.6.5}{}}
-\@writefile{toc}{\contentsline {subsection}{\numberline {3.6.6}Summary}{62}{subsection.3.6.6}\protected@file@percent }
-\newlabel{sec:chapter3_summary}{{3.6.6}{62}{Summary}{subsection.3.6.6}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {3.5.1}Extremely rare entities: \texttt  {STREET\_INTERSECTION}}{57}{subsection.3.5.1}\protected@file@percent }
+\newlabel{sec:hard_intersection}{{3.5.1}{57}{Extremely rare entities: \texttt {STREET\_INTERSECTION}}{subsection.3.5.1}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {3.5.2}Russian--Kazakh code-switching}{57}{subsection.3.5.2}\protected@file@percent }
+\newlabel{sec:hard_codeswitch}{{3.5.2}{57}{Russian--Kazakh code-switching}{subsection.3.5.2}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {3.5.3}Noisy informal input}{58}{subsection.3.5.3}\protected@file@percent }
+\newlabel{sec:hard_noisy}{{3.5.3}{58}{Noisy informal input}{subsection.3.5.3}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {3.5.4}Boundary instability on multi-word entities}{58}{subsection.3.5.4}\protected@file@percent }
+\newlabel{sec:boundary_drift}{{3.5.4}{58}{Boundary instability on multi-word entities}{subsection.3.5.4}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {3.9}{\ignorespaces Boundary stability (mean character-level Jaccard, Equation~\eqref  {eq:jaccard}, over type-matched overlapping span pairs).}}{59}{table.caption.28}\protected@file@percent }
+\newlabel{tab:jaccard}{{3.9}{59}{Boundary stability (mean character-level Jaccard, Equation~\eqref {eq:jaccard}, over type-matched overlapping span pairs)}{table.caption.28}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {3.5.5}Confusion-axis analysis}{59}{subsection.3.5.5}\protected@file@percent }
+\newlabel{sec:confusion_axes}{{3.5.5}{59}{Confusion-axis analysis}{subsection.3.5.5}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {3.10}{\ignorespaces Confusion rates on the two diagnostic axes (token-level). Rows show the percentage of gold tokens of the source class that the model labels as the destination class.}}{59}{table.caption.29}\protected@file@percent }
+\newlabel{tab:confusion_axes}{{3.10}{59}{Confusion rates on the two diagnostic axes (token-level). Rows show the percentage of gold tokens of the source class that the model labels as the destination class}{table.caption.29}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {3.6}Selection of the optimal model and integration into the CTS pipeline}{60}{section.3.6}\protected@file@percent }
+\newlabel{sec:integration}{{3.6}{60}{Selection of the optimal model and integration into the CTS pipeline}{section.3.6}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {3.6.1}Operational requirements revisited}{60}{subsection.3.6.1}\protected@file@percent }
+\newlabel{sec:op_requirements_revisited}{{3.6.1}{60}{Operational requirements revisited}{subsection.3.6.1}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {3.6.2}Decision framework}{61}{subsection.3.6.2}\protected@file@percent }
+\newlabel{sec:decision_framework}{{3.6.2}{61}{Decision framework}{subsection.3.6.2}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {3.6.3}Recommended deployment: hybrid pipeline}{61}{subsection.3.6.3}\protected@file@percent }
+\newlabel{sec:hybrid_pipeline}{{3.6.3}{61}{Recommended deployment: hybrid pipeline}{subsection.3.6.3}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {3.6.4}Integration with the CTS complaint system}{62}{subsection.3.6.4}\protected@file@percent }
+\newlabel{sec:cts_integration}{{3.6.4}{62}{Integration with the CTS complaint system}{subsection.3.6.4}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {3.6.5}Limitations of the recommended deployment}{63}{subsection.3.6.5}\protected@file@percent }
+\newlabel{sec:deployment_limitations}{{3.6.5}{63}{Limitations of the recommended deployment}{subsection.3.6.5}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {3.6.6}Summary}{63}{subsection.3.6.6}\protected@file@percent }
+\newlabel{sec:chapter3_summary}{{3.6.6}{63}{Summary}{subsection.3.6.6}{}}
 \@writefile{lof}{\addvspace {10pt}}
 \@writefile{lot}{\addvspace {10pt}}
-\@writefile{toc}{\contentsline {chapter}{\chapternumberline {4}Conclusion}{64}{chapter.4}\protected@file@percent }
-\newlabel{chap:conclusion}{{4}{64}{Conclusion}{chapter.4}{}}
+\@writefile{toc}{\contentsline {chapter}{\chapternumberline {4}Conclusion}{65}{chapter.4}\protected@file@percent }
+\newlabel{chap:conclusion}{{4}{65}{Conclusion}{chapter.4}{}}
 \bibstyle{unsrt}
 \bibdata{thesisbiblio}
 \bibcite{ussenbayeva2026heterogeneous}{{1}{}{{}}{{}}}
@@ -294,7 +296,7 @@
 \bibcite{conneau2020xlmr}{{5}{}{{}}{{}}}
 \bibcite{wang2023e5}{{6}{}{{}}{{}}}
 \bibcite{petasis2024greek}{{7}{}{{}}{{}}}
-\@writefile{toc}{\contentsline {chapter}{Bibliography}{67}{chapter*.31}\protected@file@percent }
+\@writefile{toc}{\contentsline {chapter}{Bibliography}{68}{chapter*.32}\protected@file@percent }
 \bibcite{yang2023survey}{{8}{}{{}}{{}}}
 \bibcite{yang2024qwen}{{9}{}{{}}{{}}}
 \bibcite{iqbal2024multilingual}{{10}{}{{}}{{}}}
@@ -315,6 +317,6 @@
 \bibcite{kuratov2019rubert}{{25}{}{{}}{{}}}
 \bibcite{seqeval2018}{{26}{}{{}}{{}}}
 \providecommand\NAT@force@numbers{}\NAT@force@numbers
-\memsetcounter{lastsheet}{79}
-\memsetcounter{lastpage}{70}
-\gdef \@abspage@last{79}
+\memsetcounter{lastsheet}{80}
+\memsetcounter{lastpage}{71}
+\gdef \@abspage@last{80}
