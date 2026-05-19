@@ -16,9 +16,34 @@ This chapter outlines the experimental procedure to obtain all the results used 
 \subsection{Data collection}
 \label{sec:data_collection}
 
-Data was provided directly from City Transportation Systems (CTS). CTS is responsible for operating the city's public-transport system, known as Astana, in Kazakhstan. CTS receives about 3000 complaints monthly via three media channels (a mobile app, a city web site and a call-center transcribed phone recording service) and each complaint contains an unstructured free text description field (\foreignlanguage{russian}{\textit{описание}}) where passengers can describe their problems with the transportation. These complaints span a full year of operations of CTS. All complaints were anonymized prior to being sent to researchers; therefore, there was no geo-location information associated with the complaints and the only location-based information available for each complaint was contained within the free-text field.
+Data was provided directly from City Transportation Systems (CTS). CTS is responsible for operating the city's public-transport system, known as Astana, in Kazakhstan. CTS receives about 3000 complaints monthly via three media channels (a mobile app, a city web site and a call-center transcribed phone recording service) and each complaint contains an unstructured free text description field (``description``) where passengers can describe their problems with the transportation. These complaints span a full year of operations of CTS. All complaints were anonymized prior to being sent to researchers; therefore, there was no geo-location information associated with the complaints and the only location-based information available for each complaint was contained within the free-text field.
 
-The data collection has three key properties that complicate the task of finding named entities compared to typical NER tasks. Approximately 67 percent of entries have an example of language switching within a sentence from Russian to Kazakh, or vice versa; e.g., "маршрут 48, уақыты 09:30, остановка Тауелсиздік бағытында жоқ" (route 48, time 09:30, stop in the Tauelsizidik direction, absent) is coded in both languages. The written style of this data is also informal and conversational: abbreviations like "м/а" (for "маршрут/автобус") are present; use of nonstandard punctuation and spelling, which can include phonetic representations, are abundant. In addition, approximately 90 percent of the vehicle IDs used in the dataset were represented with mixed scripts. Tao et al. ~\cite{tao2022socialNER} demonstrated how specifically these characteristics would be detrimental to traditional NER systems and would require a model that is able to utilize context. Finally, there was a significant skew in the distribution of entities, since routes and stops comprised about 65 percent of the total number of entity instances. Street intersections on the other hand appeared less than 1 percent of the times. This type of variability was first described by Ussenbayeva et al.~\cite{ussenbayeva2026heterogeneous}.
+The data collection has three key properties that complicate the task of finding named entities compared to typical NER tasks. Approximately 67 percent of entries have an example of language switching within a sentence from Russian to Kazakh, or vice versa; e.g., (route 48, time 09:30, stop in the Tauelsizidik direction, absent) is coded in both languages. The written style of this data is also informal and conversational: abbreviations like "м/а" (for "маршрут/автобус")
+\begin{table}[H]
+\centering
+\caption{Examples of abbreviations appearing in CTS complaint messages.}
+\label{tab:abbreviations}
+
+\renewcommand{\arraystretch}{1.2}
+
+\begin{tabular}{|p{3cm}|p{5cm}|p{4cm}|}
+\hline
+\textbf{Abbreviation} &
+\textbf{Full form} &
+\textbf{English meaning}
+\\
+\hline
+
+``м/а'' &
+``маршрут/автобус'' &
+``route/bus''
+\\
+\hline
+
+\end{tabular}
+\end{table}
+
+are present; use of nonstandard punctuation and spelling, which can include phonetic representations, are abundant. In addition, approximately 90 percent of the vehicle IDs used in the dataset were represented with mixed scripts. Tao et al. ~\cite{tao2022socialNER} demonstrated how specifically these characteristics would be detrimental to traditional NER systems and would require a model that is able to utilize context. Finally, there was a significant skew in the distribution of entities, since routes and stops comprised about 65 percent of the total number of entity instances. Street intersections on the other hand appeared less than 1 percent of the times. This type of variability was first described by Ussenbayeva et al.~\cite{ussenbayeva2026heterogeneous}.
 
 \subsection{Annotation}
 \label{sec:annotation}
@@ -56,7 +81,7 @@ It is important to draw attention to the fact that an outside token ratio of 85.
 
 All records were processed through a uniform five-stage pipeline prior to being introduced into the model so that performance differences can be due solely to architecture as opposed to the choices for processing.
 
-\textit{Unicode normalisation.} The Cyrillic characters in the data were normalized into NFC format. Also, look-alike Latin-Cyrillic homoglyphs (i.e. Latin \texttt{c} instead of Cyrillic \foreignlanguage{russian}{с}) were changed back to their respective Cyrillic forms. This helps avoid out-of-vocabulary sub-word representations from user error while using mobile keyboards and mixing languages.
+\textit{Unicode normalisation.} The Cyrillic characters in the data were normalized into NFC format. Also, look-alike Latin-Cyrillic homoglyphs (i.e. Latin \texttt{c} instead of Cyrillic \texttt{c}) were changed back to their respective Cyrillic forms. This helps avoid out-of-vocabulary sub-word representations from user error while using mobile keyboards and mixing languages.
 
 \textit{Whitespace tokenisation.} Each record was segmented on whitespace and Unicode punctuation. Punctuation tokens are included since there is often overlap between punctuation and entity-span boundaries
 
@@ -109,75 +134,65 @@ Three aspects of Table ~\ref{tab:dataset} have led to most of the model options 
 \section{Machine learning models}
 \label{sec:methods}
 % ─────────────────────────────────────────────────────────────────────────────
-
-Four machine learning approaches were implemented. 
-The label set $\mathcal{L}$ contains labels for each of the six entity types plus an outside class, where every label is either $B$-, or $I$-. This means there are $K = 13$ labels in total. 
-All fine-tuning experiments were run on an nvidia tesla T4 GPU (16gb vram) with mixed precision training (fp16), using \texttt{transformers}~v4.44.2, \texttt{datasets}~v2.21.0, and PyTorch~v2.4. 
-A global random seed of 42 was used throughout. 
-Each of the three encoder models' complete training configurations are listed side by side in Table ~\ref{tab:configs} at the end of this section; individual design decisions are discussed in the subsections below.
-
-
+ 
+Four approaches were implemented and evaluated. The shared label set $\mathcal{L}$ contains $B$- and $I$-prefixed labels for each of the 6 entity types plus the outside class $O$, giving $K = 13$ labels. All fine-tuning was run on an NVIDIA Tesla T4 GPU (16\,GB VRAM) with FP16 mixed precision, PyTorch v2.4, and random seed 42. Full hyperparameter configurations are collected in Table~\ref{tab:configs} at the end of this section.
+ 
 \subsection{XLM-RoBERTa}
 \label{sec:xlmr}
-
-XLM-RoBERTa (\texttt{xlm-roberta-base})~\cite{conneau2020xlmr}, is a multi-language transformer encoder model pre-trained using a masked language modeling task on 2.5 TB of filtered CommonCrawl data across 100 languages. A single sentence piece vocabulary of 250 000 sub-word tokens covers both Kazakh and Russian in one common token space allowing for the representation of code-switched input at each layer. Conneau et al. ~\cite{conneau2020xlmr}, have shown that XLM-R performs better than mBERT in 16 different languages which includes many morphologically complex Slavic and Turkic family members. This variant uses a transformer architecture with 12 layers, 768 hidden dimensions per layer, 12 attention heads per layer and approximately 125M parameters.
-
-The encoder can be extended by adding a linear head to create a token classification model. Given the contextualized embeddings from position $i$, $\mathbf{h}_i \in \mathbb{R}^{768}$, the head creates output label probability vectors through softmax:
+ 
+XLM-RoBERTa (\texttt{xlm-roberta-base})~\cite{conneau2020xlmr} is a multilingual encoder pre-trained on 2.5\,TB of CommonCrawl data across 100 languages. Its shared SentencePiece vocabulary covers both Kazakh and Russian in one token space, providing the cross-lingual alignment needed for code-switching input. Conneau et al.~\cite{conneau2020xlmr} show XLM-R outperforms mBERT on NER across 16 languages including morphologically rich Slavic and Turkic families, making it the primary model for this corpus.
+ 
+A linear head maps each contextual embedding $\mathbf{h}_i \in \mathbb{R}^{768}$ to label probabilities via softmax (Equation~\eqref{eq:xlmr_softmax}). The full model is fine-tuned end-to-end with a weighted cross-entropy loss:
 \begin{equation}
   p(y_i = c \mid \mathbf{x}) = \frac{\exp(\mathbf{w}_c^\top \mathbf{h}_i + b_c)}{\sum_{k=1}^{K} \exp(\mathbf{w}_k^\top \mathbf{h}_i + b_k)}
   \label{eq:xlmr_softmax}
 \end{equation}
-The entire model is fine-tuned completely. A weighted cross-entropy loss function is employed to stop the $O$-dominant optimum from suppressing the gradients for rare entity types:
 \begin{equation}
   \mathcal{L} = -\frac{1}{N} \sum_{i=1}^{N} w_{y_i} \log p(y_i \mid \mathbf{x}), \qquad w_c = \frac{N_{\text{total}}}{K \cdot N_c}
   \label{eq:xlmr_loss}
 \end{equation}
-The inverse frequency (IDF) weights for each token are calculated as follows, where $N$  is the number of unmasked tokens, and $N_c$ is the frequency of label c in the training data. Additionally, \texttt{STREET\_NAME} tokens receive an additional scaling factor of $1.6$ to help mitigate the 4.9$\times$ difference in train-test distributions. A linear ramp-up followed by a linear ramp-down~\cite{devlin2019bert} was used for training with maximum learning rate $\eta_{\max} = 2 \times 10^{-5}$, and warm-up portion at 6\,\%.
-
+\texttt{STREET\_NAME} receives an additional $\times 1.6$ factor to compensate for its 4.9$\times$ train--test imbalance. Training schedule and all other hyperparameters are listed in Table~\ref{tab:configs}.
+ 
 \subsection{RuBERT}
 \label{sec:rubert}
-
-RuBERT (\texttt{DeepPavlov/rubert-base-cased})~\cite{kuratov2019rubert}a BERT base version ~\cite{devlin2019bert} pretrained to Russian wikipedia \& russian news corpus $\approx$180M parameters. Kassab et al. ~\cite{kassab2025russian} show RuBERT to be the best performing individual Russian language NER system; this is achieved using domain specific training. RuBERT has been included in these experiments as a monolingual control baseline. Since RuBERTs wordpiece vocabulary was created from Russian data alone, tokens representing Kazakh characters were broken down into piece level representations; reducing their overall quality. As such the difference in performance of RuBERT vs. XLM-R on those records where Kazakh content dominates will represent the benefit of cross lingually pretrained models. This benefit was also demonstrated by Iqbal et al. ~\cite{iqbal2024multilingual}; they demonstrated that cross lingual transfer as opposed to larger models drove the BERT multilinguality advantage. Character offset mapping (Equation (~\eqref{eq:subword_align})) can be used to perform the subword alignment for both RuBERT and XLM-R; but while similar RuBERT uses this method after running each record thru the wordpiece tokenizer. RuBERT was trained with mean normalized class weights, $3 \times 10^{-5}$ learning rate, 10\,\% warm up ratio and 2 rounds of early stopping based on validation macro~$F_1$.
-
+ 
+DeepPavlov RuBERT (\texttt{DeepPavlov/rubert-base-cased})~\cite{kuratov2019rubert} is a BERT-base model~\cite{devlin2019bert} pre-trained on Russian Wikipedia and news ($\approx$180M parameters). It serves as a controlled monolingual baseline: its WordPiece vocabulary contains no Kazakh tokens, so Kazakh words fragment into character pieces and their representations degrade. The performance gap relative to XLM-R on Kazakh-heavy records directly quantifies the value of multilingual pre-training, as demonstrated by Iqbal et al.~\cite{iqbal2024multilingual}. Subword alignment follows Equation~\eqref{eq:subword_align} via character-offset mapping, identical to XLM-R but through the WordPiece tokeniser.
+ 
 \subsection{Multilingual E5-base}
 \label{sec:me5}
-
-Multilingual-E5-base (\texttt{intfloat/multilingual-e5-base})~\cite{wang2023e5}, is an XLM-Roberta based model having around 278 M of parameters which were pre-trained using Two Stage Contrastive Learning on roughly a Billion Multilingually Pairs of texts. The contrastive loss function maximizes the Cosine Similarity of Semantically Equivalent pairs, while minimizing the non-equivalent pair difference:
+ 
+Multilingual-E5-base (\texttt{intfloat/multilingual-e5-base})~\cite{wang2023e5} is an XLM-RoBERTa-based model ($\approx$278M parameters) trained via two-stage contrastive learning on $\sim$1 billion multilingual text pairs:
 \begin{equation}
   \mathcal{L}_{\text{E5}} = -\log \frac{\exp(\cos(\mathbf{q}, \mathbf{d}^+) / \tau)}{\exp(\cos(\mathbf{q}, \mathbf{d}^+) / \tau) + \sum_{j} \exp(\cos(\mathbf{q}, \mathbf{d}^-_j) / \tau)}
   \label{eq:e5_contrastive}
 \end{equation}
-Wang et al.~\cite{wang2023e5} demonstrated that this results in high quality multilingual retrieval embeddings, and Petasis \& Karkaletsis~\cite{petasis2024greek} also showed that the E5 representation achieved F1\,=\,0.91 on Low Resource Greek NER Task, which was a substantial improvement when compared against Fine-Tuned Transformer Baselines. Although designed for sentence level retrieval tasks, mE5's token representations have been used for NER in this work by replacing sentence pooling with Linear Projection Head $Z = XW + \mathbf{b}$, where $X \in \mathbb{R}^{N \times 768}$ is contextual embedding matrix and $Z \in \mathbb{R}^{N \times K}$ is class logit matrix. Class weights were calculated as average of entity-class tokens only and clipped to $[0.05,\; 8.0]$ to avoid the \texttt{STREET\_INTERSECTION}Count being close to zero to produce unstable values. mE5 has been trained for 15 Epochs with Gradient Accumulation Over 2 Steps and Warm-Up Ratio of 10\,\%; the longer schedule helps to compensate for the discrepancy between the Discriminative Token-Classifier Objective and the Pre-Training Contrasting Loss Function.
-
+Petasis and Karkaletsis~\cite{petasis2024greek} show E5 embeddings achieve F1\,=\,0.91 on a low-resource Greek NER task, outperforming fine-tuned transformer baselines. For NER, sentence pooling is replaced with a linear projection head $Z = XW + \mathbf{b}$ ($X \in \mathbb{R}^{N \times 768}$, $Z \in \mathbb{R}^{N \times K}$). Class weights are clipped to $[0.05, 8.0]$ to avoid instability from the near-zero \texttt{STREET\_INTERSECTION} count. The longer 15-epoch schedule (vs.\ 10 for the other encoders) compensates for the mismatch between contrastive pre-training and the discriminative NER objective.
+ 
 \subsection{Qwen2.5 via few-shot prompting}
 \label{sec:llm}
-
-All three fine-tuned encoder's performance is limited due to the amount of labeled training data. Since \texttt{STREET\_INTERSECTION} only has two examples of training, gradient based fine tuning on the \texttt{STREET\_INTERSECTION} class will be practically impossible. Large Language Models (LLMs) can bypass limitations related to amounts of training data since they have been trained on a very large scale prior to being fine tuned. Keraghel et al.~\cite{keraghel2024survey} demonstrates that instruction-tuned LLMs are suited to rare entity types where encoders experience label collapse. In zero-shot mode, GPT-4 achieves an F1\,=\,0.83 on CoNLL-2003. Similarly, Mai et al. ~\cite{mai2024geollm} demonstrated that LLMs improve geoparsing of under-represented spatial entity types which is applicable to the rare entities in this corpus
-
-
-Qwen2.5~\cite{yang2024qwen}, a set of open-weight Large Language Models (LLMs), are from Alibaba Cloud. The \texttt{qwen2.5:7b-instruct} model has been optimized for the 7 billion instructions. This model supports over 29+ languages which include both Russian and Kazakh. Additionally this model also generates high-quality and reliable structured JSON outputs as a result of it's supervised fine-tune process and Reinforcement Learning with Human Feedback (RLHF) training processes. All models were run using the \textit{Ollama} serving framework.
-
-The inference prompt for record $x_i$ is constructed as:
+ 
+With only 2 training records for \texttt{STREET\_INTERSECTION}, gradient-based fine-tuning on that class is not feasible. Qwen2.5~\cite{yang2024qwen} is used instead via few-shot prompting: the 7B instruction-tuned variant (\texttt{qwen2.5:7b-instruct}) supports 29+ languages including Russian and Kazakh, generates structured JSON, and requires no weight updates. Keraghel et al.~\cite{keraghel2024survey} show instruction-tuned LLMs are well-suited to rare entity types where encoders suffer label collapse; Mai et al.~\cite{mai2024geollm} confirm the same for underrepresented spatial entities. The model was deployed locally via \textit{Ollama}.
+ 
+The prompt for each record $x_i$ is:
 \begin{equation}
   P_i = \text{SYS} \oplus E_1 \oplus \cdots \oplus E_{12} \oplus x_i
   \label{eq:prompt}
 \end{equation}
-Where SYS provides the six entity types along with the extraction rules for both russian and kazakh languages, And there are 12 in-context examples (2 per each entity type), e.g. $E_1, \ldots, E_{12}$. For \texttt{STREET\_INTERSECTION} both train examples were used. The expected result is a json object with keys corresponding to entity types as values to lists of extracted strings. As it was shown by Manjavacas et al.~\cite{manjavacas2026cvs}, providing all target fields on in-context examples increases structured extraction for LLMs. This motivates to select demonstrations equally.
-
-Since LLMS usually produces false positives, i.e. hallucinations ~\cite{keraghel2024survey}, the post-filter selects only those spans which satisfy three conditions:
+where SYS defines extraction rules in Russian and Kazakh, and $E_1,\ldots,E_{12}$ are 12 balanced in-context examples (2 per entity type). A post-filter removes hallucinated spans~\cite{keraghel2024survey}:
 \begin{equation}
   \hat{\mathcal{E}}_i^{(c)} = \bigl\{v \in \tilde{\mathcal{E}}_i^{(c)} \mid |v| \geq 2 \;\wedge\; v \notin \mathcal{W}_{\text{stop}} \;\wedge\; \phi_c(x_i)\bigr\}
   \label{eq:postfilter}
 \end{equation}
-The variable $\mathcal{W}_{\text{stop}}$ represents a noise-word list that was compiled by hand, and $\phi_c(x_i)$ is a keyword check specific to each class. For example, if we were using the class "\texttt{STREET\_INTERSECTION}", then $\phi_c$ would require spatial conjunctions such as \foreignlanguage{russian}{«угол»}, \foreignlanguage{russian}{«пересечение»}, or \foreignlanguage{russian}{«қиылысы»} in the source text. Since there can be significant computation required for autoregressive inference, I evaluate Qwen2.5 on the first 300 of my test records. Comparisons with encoder models in Chapter~\ref{chap:results} are limited to the shared subset of these 300 records. When I perform inference, I use a temperature of 0 (i.e. deterministic decoding), a 90 second timeout with three retry attempts when encountering a failed JSON parsing operation, and at most 300 output tokens.
+where $\phi_c(x_i)$ is a class-specific keyword check --- for \texttt{STREET\_INTERSECTION} it requires a spatial conjunction (\foreignlanguage{russian}{<<\mbox{}угол>>}, \foreignlanguage{russian}{<<\mbox{}пересечение>>}, \foreignlanguage{russian}{<<\mbox{}қиылысы>>}) in the source text. Evaluation is restricted to the first 300 test records; cross-model comparisons in Chapter~\ref{chap:results} use this same subset. Inference uses temperature 0, a 90\,s timeout with 3 retries on JSON parse failure, and a maximum of 300 output tokens.
 
 \subsection{Training configurations}
 \label{sec:configs}
 
+The three encoder models share the same hardware and software environment but differ in tokeniser, schedule, and class-weighting strategy. Table~\ref{tab:configs} lists all hyperparameters side by side; Qwen2.5 inference settings are described in Section~\ref{sec:llm} above.
 
 \begin{table}[H]
 \centering
-\caption{The three fine-tune encoders were all trained with mixed-precision (FP16),  on an NVIDIA Tesla T4 GPU, to a stop when their best validation macro-$F_1$ was improved after 2 epochs (for XLM-R and ruBERT) or after 3 epochs (for mE5).}
+\caption{Hyperparameters of the three fine-tuned encoders.}
 \label{tab:configs}
 \small
 \renewcommand{\arraystretch}{1.2}
@@ -198,11 +213,14 @@ Optimiser              & AdamW & AdamW & AdamW \\
 Learning rate          & $2{\times}10^{-5}$ & $3{\times}10^{-5}$ & $2{\times}10^{-5}$ \\
 Weight decay           & 0.01 & 0.01 & 0.01 \\
 Warm-up ratio          & 0.06 & 0.10 & 0.10 \\
-Class weighting        & Inv.-freq., \texttt{STREET\_NAME} $\times$1.6 & Mean-normalised & Clipped $[0.05, 8.0]$ \\
+Class weighting        & Inv.-freq., \texttt{STREET\_NAME} ${\times}1.6$ & Mean-normalised & Clipped $[0.05, 8.0]$ \\
+Early stopping patience& 2    & 2    & 3 \\
+Mixed precision        & FP16 & FP16 & FP16 \\
 Random seed            & 42   & 42   & 42 \\
 \bottomrule
 \end{tabular}
 \end{table}
+
 
 % ─────────────────────────────────────────────────────────────────────────────
 \section{Baseline methods}
@@ -213,7 +231,7 @@ Four baselines were used to anchor the performance scale, ordered from least-kno
 
 \textbf{Most-frequent-class (MFC) baseline.}This trivial model will predict $O$ for all tokens. It reflects the fact that approximately 85.2\,\%  of all tokens in a given document fall into this category. All classes receive an $F_{1,c} = 0$; therefore, as expected, both macro and micro F1 entity scores are also 0. Clearly, an accuracy score of 85.2\,\% at the token level provides no information about how well or poorly a model performed on the NER task and serves as a baseline with which to compare all others.
 
-\textbf{Regex-based rule extractor.} Hand-crafted regular expressions were developed for each of the three commonly occurring idenitifier types -- \texttt{ROUTE\_NUM}, \texttt{BUS\_ID}, and \texttt{PLATE\_NUM} -- using a sample set of 100 training records per type. The route number patterns are identified using numeric strings optionally preceded by Kazakh and Russian route keyword strings and/or the string \foreignlanguage{russian}{«№»}. Plate number patterns are identifed based upon the standard Kazakhstani alphanumeric format. As reported in Santos et al. ~\cite{santos2021address}, such an approach can achieve nearly perfect precision when dealing with known formats while achieving zero recall when it encounters unknown variations; therefore, no patterns were created for the toponym classes which results in an overall performance of 0.
+\textbf{Regex-based rule extractor.} Hand-crafted regular expressions were developed for each of the three commonly occurring idenitifier types -- \texttt{ROUTE\_NUM}, \texttt{BUS\_ID}, and \texttt{PLATE\_NUM} -- using a sample set of 100 training records per type. The route number patterns are identified using numeric strings optionally preceded by Kazakh and Russian route keyword strings and/or the string {``«№»``}. Plate number patterns are identifed based upon the standard Kazakhstani alphanumeric format. As reported in Santos et al. ~\cite{santos2021address}, such an approach can achieve nearly perfect precision when dealing with known formats while achieving zero recall when it encounters unknown variations; therefore, no patterns were created for the toponym classes which results in an overall performance of 0.
 
 \textbf{CRF with handcrafted features.} A conditional random field~\cite{lafferty2001crf} was built and trained using a variety of token level feature types including: lowercase word forms; prefixes and suffixes of length's 2-3-4; orthographic flags (\textit{is\_digit}, \textit{is\_upper}, \textit{is\_mixed\_script}, \textit{has\_hyphen}); word forms and orthographic flags of the two preceding and two succeeding tokens; and binary gazetteer membership flags from the Astana transit stop registry and the OpenStreetMap street name database. Training was accomplished using L-BFGS with L1+L2 regularization ($\lambda_1 = \lambda_2 = 0.1$) and completed within 300 iterations. Both Santos et al.~\cite{santos2021address} and Tao et al.~\cite{tao2022socialNER} indicate a 10-15 point difference in F1 score between BERT-based methods and CRF methods on similar tasks; the baseline test for CRF will determine if the same differential exists in this case.
 

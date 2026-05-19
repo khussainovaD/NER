@@ -11,7 +11,7 @@
 
 The majority of public transportation operators receive unstructured information as a result of the fast digitalization of urban service delivery processes. Public transportation operators such as complaints, emergency response organizations and municipal agencies receive daily data on complaints. This type of textual input contains valuable geographic information on where events occurred or problems were reported (street name, stop on bus/train/rail, intersection) and may be able to be utilized operationally in real time with reliable extraction. Identifying and structuring geographic references in un-structured, multilingual user-generated content are two of the most critical issues for both geospatial computing and natural language processing today.
 
-As the world becomes increasingly urbanized, the Smart Cities initiative has become an increasingly popular international trend. The goal of Smart City systems is to improve life in cities by combining data-based technologies with Information Communications Technologies (ICTs) in local government services. Among many possible areas of opportunity, Smart City initiatives have a lot of potential for major positive impacts in transportation management. To effectively operate their fleet of vehicles; respond quickly to failures in their operation; and continually adapt the bus routes based upon changing travel patterns of passengers, transit agencies use current models for managing transportation. Current transportation management models rely primarily on structured sensor data (or ``telemetry’’) from buses. Examples include: GPS tracking of bus locations; counts of the number of passengers boarding or deboarding buses; and whether buses stay on schedule. Although this telemetry collects \emph{when} and \emph{where} something occurs, it does not provide \emph{why} an event occurred. An occurrence related to traveling by public transportation causes a citizen to file a report describing the situation. Example: when a citizen reports, \foreignlanguage{russian}{«автобус маршрут 48 не остановился на Байтурсынова»}, (``the \#48 did not stop at Baitursunov’’) they are providing the agency with invaluable and actionable details about the incident: the route number; the stop missed; and the geolocated location of the stop missed (if linked with the city’s Geographic Database System ---GIS--- the agency will be able to dispatch an alert to the dispatcher within seconds).
+As the world becomes increasingly urbanized, the Smart Cities initiative has become an increasingly popular international trend. The goal of Smart City systems is to improve life in cities by combining data-based technologies with Information Communications Technologies (ICTs) in local government services. Among many possible areas of opportunity, Smart City initiatives have a lot of potential for major positive impacts in transportation management. To effectively operate their fleet of vehicles; respond quickly to failures in their operation; and continually adapt the bus routes based upon changing travel patterns of passengers, transit agencies use current models for managing transportation. Current transportation management models rely primarily on structured sensor data (or ``telemetry’’) from buses. Examples include: GPS tracking of bus locations; counts of the number of passengers boarding or deboarding buses; and whether buses stay on schedule. Although this telemetry collects \emph{when} and \emph{where} something occurs, it does not provide \emph{why} an event occurred. An occurrence related to traveling by public transportation causes a citizen to file a report describing the situation. Example: when a citizen reports, (``the \#48 did not stop at Baitursunov’’) they are providing the agency with invaluable and actionable details about the incident: the route number; the stop missed; and the geolocated location of the stop missed (if linked with the city’s Geographic Database System ---GIS--- the agency will be able to dispatch an alert to the dispatcher within seconds).
 
 The purpose of this research project was to create a method for automating the triage/processing of complaints against City Transportation Systems (CTS); which is responsible for operating public transportation in Astana, Kazakhstan. On average CTS receives approximately 3\,000 complaints every month regarding public transportation usage through three avenues; a mobile application; a web portal and a call center. Each avenue includes a free-text entry area (description) where customers describe various transportation-related problems they experienced with city operated public transportation including but not limited to missed bus stops; irregular routes; poor behavior of drivers; and/or failed payment. Today all complaints are processed by human personnel who read each complaint and then determine the appropriate vehicle identifier, stop name \& street reference associated with the complaint prior to routing it to the correct dispatcher. Processing customer complaints is extremely labor-intensive; no human personnel can process greater than 60--80 complaints per hour; thus during periods when volumes of complaints are high it may take anywhere from 2--4 hours before complaints reach the intended authority.
 
@@ -25,7 +25,7 @@ If an NLP model accurately extracts Vehicle Identifier, Stop Name \& Street Refe
   \item Evaluating policy. The before/after comparisons of the geotagged data associated with complaints can measure the effectiveness of the changes made to routes, investments in infrastructure or training programs for drivers
 \end{itemize}
 
-It has been shown that the CTS Complaint Corpus has multiple attributes that hinder its handling through typical NLP pipelines. Firstly, the complaint texts contain code-switching --- the shift from one language to another within or among sentences. Secondly, the informal tone found in complaint texts includes informal language structures including abbreviations (for example \foreignlanguage{russian}{«м/а»} = ``bus route''), misspellings and colloquial expressions. Thirdly, there exist significant disparities among the six categories of geographic entity types with respect to both the linguistic composition and frequency of occurrence, as well as extraction difficulty; thereby, creating a heterogeneous NER-task, in which no singular modeling approach will be effective for extracting all entity-types. Lastly, the dataset is highly unbalanced in terms of classification. There exists a single most common type (\texttt{STOP\_NAME}), which occurs over ten times more frequently than the least common type (\texttt{STREET\_INTERSECTION}).
+It has been shown that the CTS Complaint Corpus has multiple attributes that hinder its handling through typical NLP pipelines. Firstly, the complaint texts contain code-switching --- the shift from one language to another within or among sentences. Secondly, the informal tone found in complaint texts includes informal language structures including abbreviations (for example ``bus route''), misspellings and colloquial expressions. Thirdly, there exist significant disparities among the six categories of geographic entity types with respect to both the linguistic composition and frequency of occurrence, as well as extraction difficulty; thereby, creating a heterogeneous NER-task, in which no singular modeling approach will be effective for extracting all entity-types. Lastly, the dataset is highly unbalanced in terms of classification. There exists a single most common type (\texttt{STOP\_NAME}), which occurs over ten times more frequently than the least common type (\texttt{STREET\_INTERSECTION}).
 
 The NLP task most related to solving this issue is Named Entity Recognition (NER); NER is able to frame geotag extraction as a supervised sequence labeling task. The objective of this task is to assign a semantic label to each token in the input string that identifies the class of entities that the token belongs to, as well as where within an entity-span the token resides. The accuracy, robustness and computational feasibility of the NER architecture selected for the CTS will determine whether or not an automated pipeline can be created to extract geotags for the CTS. This thesis compares four fundamentally different approaches --- fine-tuning multilingual transformer encoder architectures; Russian-specific BERT architectures; multilingual embedding architectures; and large language models trained using few-shot prompting --- in order to determine which strategy or combinations of strategies will best meet the operational needs of geotag extraction for the CTS.
 
@@ -47,16 +47,113 @@ while they would be considered spatial references in other contexts, they cannot
 There Are Three Unique Applications Of Geotagged Complaints For The Operation Of Public Transportation.
 \textit{Complaint geotags are identifiers} (such as Route Number, Vehicle Identifier, License Plate) \textit{that connect complaints to an identifiable unit of equipment being utilized in the field}, stored in the fleet management system. \textit{Complaint geotags are also spatial tags} (such as Name of Stop where Incident Occurred; Name of Road where Incident Occurred); this enables a complaint to be tied to a specific location contained in the GIS layers of the City. In addition, \textit{composite tags} (a structured combination of two or more spatial references, such as ``Main Street \& Elm Intersection'') can provide even higher accuracy than spatial tags for identifying a specific geographic location. Due to their unique structures and various extraction issues related to their annotation characteristics,
 
-Six unique entity categories were recognized through domain research and corpus review as essential for the geotag extraction process of the CTS:
+Six unique entity categories were identified through domain research and corpus analysis as essential for the geotag extraction process within the CTS complaint system.
 
 \begin{description}[style=multiline,leftmargin=4.5cm,labelwidth=4.5cm]
-  \item[\texttt{ROUTE\_NUM}]           Public transit route number. Examples: \foreignlanguage{russian}{«Маршрут 47»}, \foreignlanguage{russian}{«автобус №~64»}, \foreignlanguage{russian}{«48 бағыт»}. These identifiers typically appear as short numeric spans, optionally preceded by a route keyword.
-  \item[\texttt{BUS\_ID}]              Vehicle identifier or fleet (garage) number assigned to a specific bus. Examples: \foreignlanguage{russian}{«гаражный номер 3056»}, \foreignlanguage{russian}{«борт 10815»}. Unlike route numbers, bus IDs identify the physical vehicle rather than the service.
-  \item[\texttt{PLATE\_NUM}]           Vehicle licence plate number. Examples: \foreignlanguage{russian}{«КЛС 012»}, \foreignlanguage{russian}{«164 BW 01»}. Plates may combine Cyrillic and Latin characters in various regional format conventions.
-  \item[\texttt{STOP\_NAME}]           Named transit or bus stop. Examples: \foreignlanguage{russian}{«аялдама Қобыланды»}, \foreignlanguage{russian}{«остановка Сарыарка»}, \foreignlanguage{russian}{«ТРЦ Керуен»}. Stop names are the most frequent entity type and appear in both Kazakh and Russian forms.
-  \item[\texttt{STREET\_NAME}]         Named street, avenue, boulevard, or road. Examples: \foreignlanguage{russian}{«проспект Тауелсиздик»}, \foreignlanguage{russian}{«улица Абая»}, \foreignlanguage{russian}{«Кабанбай батыра даңғылы»}. Street names are morphologically inflected in context.
-  \item[\texttt{STREET\_INTERSECTION}] Geographic intersection of two or more streets, expressed as a structured multi-word span. Examples: \foreignlanguage{russian}{«угол Абая и Сейфуллина»}, \foreignlanguage{russian}{«пересечение Тауелсиздик и Республики»}. This is the rarest and structurally most complex entity type.
+
+\item[\texttt{ROUTE\_NUM}]
+Public transit route number. These identifiers typically appear as short numeric spans, optionally preceded by a route-related keyword.
+
+\item[\texttt{BUS\_ID}]
+Vehicle identifier or fleet (garage) number assigned to a specific bus. Unlike route numbers, bus IDs identify the physical vehicle rather than the transport service itself.
+
+\item[\texttt{PLATE\_NUM}]
+Vehicle licence plate number. Licence plates may combine Cyrillic and Latin characters under multiple regional formatting conventions.
+
+\item[\texttt{STOP\_NAME}]
+Named public transport stop or transit location. Stop names are the most frequent entity category and appear in both Kazakh and Russian linguistic forms.
+
+\item[\texttt{STREET\_NAME}]
+Named street, avenue, boulevard, or road. Street names are frequently morphologically inflected depending on grammatical context.
+
+\item[\texttt{STREET\_INTERSECTION}]
+Geographic intersection of two or more streets expressed as a structured multi-word span. This is the rarest and structurally most complex entity category.
+
 \end{description}
+
+\begin{table}[H]
+\centering
+\caption{Examples of multilingual complaint fragments and their English translations.}
+\label{tab:translation_examples}
+
+\renewcommand{\arraystretch}{1.2}
+
+\begin{tabular}{|p{6cm}|p{6cm}|}
+\hline
+\textbf{Original complaint fragment} &
+\textbf{English translation}
+\\
+\hline
+
+\foreignlanguage{russian}{«Маршрут 47»} &
+``Route 47''
+\\
+\hline
+
+\foreignlanguage{russian}{«автобус №~64»} &
+``Bus No.~64''
+\\
+\hline
+
+\foreignlanguage{kazakh}{«48 бағыт»} &
+``Route 48''
+\\
+\hline
+
+\foreignlanguage{russian}{«гаражный номер 3056»} &
+``Garage number 3056''
+\\
+\hline
+
+\foreignlanguage{russian}{«борт 10815»} &
+``Vehicle 10815''
+\\
+\hline
+
+\foreignlanguage{russian}{«аялдама Қобыланды»} &
+``Kobylandy bus stop''
+\\
+\hline
+
+\foreignlanguage{russian}{«остановка Сарыарка»} &
+``Saryarka bus stop''
+\\
+\hline
+
+\foreignlanguage{russian}{«ТРЦ Керуен»} &
+``Keruen Mall''
+\\
+\hline
+
+\foreignlanguage{russian}{«проспект Тауелсиздик»} &
+``Tauelsizdik Avenue''
+\\
+\hline
+
+\foreignlanguage{russian}{«улица Абая»} &
+``Abai Street''
+\\
+\hline
+
+\foreignlanguage{kazakh}{«Кабанбай батыра даңғылы»} &
+``Kabanbay Batyr Avenue''
+\\
+\hline
+
+\foreignlanguage{russian}{«угол Абая и Сейфуллина»} &
+``Intersection of Abai and Seifullin''
+\\
+\hline
+
+\foreignlanguage{russian}{«пересечение Тауелсиздик и Республики»} &
+``Intersection of Tauelsizdik and Republic''
+\\
+\hline
+
+\end{tabular}
+\end{table}
+
+Table~\ref{tab:translation_examples} exhibits multilingual and code-switched characteristics of the complaint corpus in terms of language forms (e.g., Kazakh/Russian) within a sentence as well as Cyrillic/Latin-based identifiers; these language features introduce significant additional complexity to token level geotag extraction which is why we use multilingual transformer architectures.
 
 Table~\ref{tab:entity_typology} summarises the structural characteristics of the six entity categories, including their linguistic nature, typical span length in tokens, and the principal sources of extraction difficulty.
 
@@ -79,12 +176,13 @@ Table~\ref{tab:entity_typology} summarises the structural characteristics of the
 \end{tabular}
 \end{table}
 
-Although \texttt{ROUTE\_NUM} and \texttt{STOP\_NAME} are by far the two most frequently occurring entities because they are present in approximately 72\,\% and 68\,\% of all the complaints, respectively, \texttt{STREET\_INTERSECTION} is clearly the least common because it occurs in fewer than 3\,\% of cases. Although \texttt{STREET\_INTERSECTION} is structurally the most complex as it includes from 5--12 tokens including conjunction words (\foreignlanguage{russian}{\textit{угол}}, \foreignlanguage{russian}{\textit{пересечение}}, \foreignlanguage{russian}{\textit{қиылысы}}) with each being in one of two possible forms (with and without a grammatical case marker), as well as optional additional information such as directions and/or times.
+Although \texttt{ROUTE\_NUM} and \texttt{STOP\_NAME} are by far the two most frequently occurring entities because they are present in approximately 72\,\% and 68\,\% of all the complaints, respectively, \texttt{STREET\_INTERSECTION} is clearly the least common because it occurs in fewer than 3\,\% of cases. Although \texttt{STREET\_INTERSECTION} is structurally the most complex as it includes from 5--12 tokens including conjunction words (\textit{corner}, \textit{intersection}, \textit{crossroad}) with each being in one of two possible forms (with and without a grammatical case marker), as well as optional additional information such as directions and/or times.
 
 Toponyms in transportation domains exhibit several characteristics that differ from toponyms in general language. Therefore, performing an automatic toponym extraction for them is much more difficult than doing so for general toponyms.
 \textit{Contextual dependency:} For example, ``Republic'' could be either a reference point (for example, name of a bus stop, street name, company name), depending upon the context.
-\textit{Abbreviations:} Stop names and street types are commonly abbreviated when they are written into a complaint (for example, \foreignlanguage{russian}{«ул.»} for \foreignlanguage{russian}{«улица»}, \foreignlanguage{russian}{«пр.»} for \foreignlanguage{russian}{«проспект»}, \foreignlanguage{russian}{«м/а»} for \foreignlanguage{russian}{«маршрут/автобус»}).
-\textit{ Orthographical Variants:} Both Russian and Kazakh languages use different forms of writing the same stop name; e.g. \foreignlanguage{russian}{«Байтурсынова»} (Russian) and \foreignlanguage{russian}{«Байтурсынов даңғылы»} (Kazakh) within the same document collection and thus require a model to generalize across those variations. 
+\textit{Abbreviations:} Stop names and street types are commonly abbreviated when they are written into a complaint (for example, ``st.'' for ``street'', ``ave.'' for ``avenue'', and ``rt./bus'' for ``route/bus'').
+
+\textit{ Orthographical Variants:} Both Russian and Kazakh languages use different forms of writing the same stop name; e.g. ``Baitursynov'' and ``Baitursynov Avenue'' (Kazakh) within the same document collection and thus require a model to generalize across those variations. 
 \textit{Identifier Overlap:} BUS\_ID and PLATE\_NUM both look like the same type of token, i.e. small number of characters alphanumeric strings but have limited contextual support, resulting in high overlap rates in models that primarily depend on surface form.
 
 
@@ -181,15 +279,19 @@ Prompt design is another factor that affects how well the model performs on the 
 \section{Using machine learning and natural language processing for multilingual text analysis}
 \label{sec:multilingual}
 
-The challenges that arise in developing the system architecture for the Kazakh--Russian bilingual environment are many. Code-switching is the intra-sentential mixing of two or more languages within a single utterance. Approximately 67\,\% of complaint records within the CTS dataset include at least one sentence-internal language shift. An example is as follows: \foreignlanguage{russian}{«м/а 48, уақыты 09:30, остановка Тауелсиздик бағытында жоқ»} (route 48, time 09:30, no stop in the direction of Tauelsizidik), where transit terminology in Russian is combined with temporal and directional phrases in Kazakh. Because code-switching violates the monolingual assumptions inherent to single-language training corpora, it can result in out-of-vocabulary errors or diminished representations for tokens in the less-represented language.
+The numerous difficulties associated with creating a system architecture for a Kazakh-Russian bilingual setting. Approximately 67\,\%  of complaint entries recorded within the CTS data set contain at least one internal language switch. For example, “route 48, 9:30 am, did not stop in the direction of Tauelsizidik” contains a combination of transit terms in Russian and temporal/directional terms in Kazakh. Because these switches violate the assumption of monolinguality present in both single-language training corpora, they may cause OOV errors or reduce the quality of representations of tokens of the less prevalent language. 
 
-Kazakh has a high level of morphological complexity. Kazakh is an agglutinative language in which grammatical information (such as case, number, possession, tense) is expressed using a string of affixes attached to the root of the word. A single noun can exhibit up to nine different surface forms depending on the grammatical case being used. Therefore, if a geotag is required to recognize a stop named \foreignlanguage{russian}{«Байтурсынов»}, it could occur in any of the following forms: \foreignlanguage{russian}{«Байтурсыновта»} (locative: at Baitursunov); \foreignlanguage{russian}{«Байтурсыновқа»} (dative: toward Baitursunov); or \foreignlanguage{russian}{«Байтурсыновтан»} (ablative: from Baitursunov). Although sub-word tokenization (using SentencePiece BPE) does help with representing inflectionally complex words as compositions of root and suffix pieces, the BIO tags still need to be assigned based on whole-word units to ensure annotation consistency.
+Morphologically, Kazakh is extremely complex. Kazakh is an agglutinative language in which grammatical information such as case, number, possession and tense is encoded by means of strings of affixed morphemes appended to the root of a word. Therefore, although a single noun can take up to nine different surface forms depending upon its grammatical case, a geotag will need to identify stops named “Baitursynov”, regardless of whether they are named “at Baitursynov,” “to Baitursynov,” “from Baitursynov,” etc. Although sub-word tokenization (SentencePiece BPE) aids in representing inflectionally complex words as combinations of roots and suffixes, assigning BIO tags requires whole-word units to preserve consistency of annotation. 
 
-Russian is a fusional language with six cases and two genders, where gender affects how adjectives agree with nouns. Street names in Russian are realised in varying cases depending on their syntactic position: \foreignlanguage{russian}{«проспект Абая»} (nominative) versus \foreignlanguage{russian}{«на проспекте Абая»} (prepositional) versus \foreignlanguage{russian}{«по проспекту Абая»} (dative). Regardless of whether the noun phrase appears in a case-inflected prepositional construction or not, the entity still includes all of the canonical components of the street name.
+Russian is fusional with six cases and two genders; gender affects how adjectives agree with nouns. 
+Street names in Russian exist in various cases depending on their syntactical placement; e.g., “Avenue Abai” (nominal), “on Avenue Abai” (prepositional), “along Avenue Abai” (dative); regardless of whether the nominal phrase occurs as part of a case-marked prepositional construction or not, it always contains all the standard parts of the street name. 
+Compared to Russian, Kazakh is considered a low resource language in virtually every multilingual corpus used for pre-training. 
 
-Kazakh is a low-resource language compared to Russian within most multilingual pre-training corpora. For instance, while Russian is among the top ten most represented languages in CommonCrawl, the representation of Kazakh is much lower. As such, multilingual models will likely have limited ability to represent morphological characteristics specific to Kazakh, leading to sub-optimal subword representations when Kazakh tokens co-exist with tokens from other languages within an input.
 
-Cross-lingual transfer learning describes how a multilingual model utilizes knowledge gained from one language to enhance its performance on another. A key part of this process is the cross-language alignment in the shared subword vocabulary of XLM-RoBERTa between the representations of semantically related token types. The representation of \foreignlanguage{russian}{«маршрут»} (Russian: route) will be similar to that of \foreignlanguage{russian}{«бағыт»} (Kazakh: route), even though they have no surface form in common. Cross-language alignment is also useful for the CTS corpus, since the same entity type may be expressed in either language.
+Kazakh is a low-resource language compared to Russian within most multilingual pre-training corpora. For instance, while Russian is among the top ten most represented languages in CommonCrawl, the representation of Kazakh is much lower. As such, multilingual models will likely have limited ability to represent morphological characteristics specific to Kazakh, leading to sub-optimal subword representations when Kazakh tokens co-exist with tokens from other languages within an input.Consequently, multilingual models will lack adequate ability to capture Kazakh-specific morphology resulting in poor-quality subword representations when Kazakh tokens appear with tokens from other languages in an input. 
+
+Cross-lingual transfer learning refers to utilizing a multilingual model to leverage knowledge acquired through one language to improve performance on another. The cross-language alignments present in the shared sub-word vocabulary in XLM-RoBERTa provide a mechanism to map semantically equivalent token types from multiple languages into analogous vector representations. This is particularly relevant to CTS since identical transportation-related concepts can be expressed in either Russian or Kazakh lexical forms in each individual’s complaints.
+
 
 Iqbal et al.~\cite{iqbal2024multilingual} showed that multilingual BERT (mBERT) achieved a macro F1 score of 0.98 on an augmented multilingual NER dataset, outperforming monolingual RoBERTa (F1\,=\,0.884). Iqbal et al. attribute mBERT's superior performance over monolingual RoBERTa to cross-lingual transfer rather than merely to higher model capacity, thereby confirming that multilingual pre-training provides benefits that extend beyond the typical assumption that larger models are always superior on individual-language NER tasks. Kassab et al.~\cite{kassab2025russian} found that, although DeepPavlov RuBERT was the top-performing single Russian-language NER model --- achieving a 28\,\% improvement in precision over commercial competitors thanks to its pre-training on large amounts of Russian web content --- RuBERT can also be applied to Kazakh--Russian code-switching corpora after considerable modification. These modifications included setting a class-weighted cross-entropy training objective so that the loss would not collapse on minority entity types, training RuBERT for longer (10 epochs with linear warm-up and early stopping based on validation F1), and aligning character labels with subwords to compensate for the WordPiece tokenizer's poor coverage of Kazakh morphemes. Under these conditions RuBERT achieved moderate but irregularly distributed performance on the CTS task, with strong recognition of the highly lexicalized \texttt{ROUTE\_NUM} class and substantially weaker recognition on entity types whose identification depends on Kazakh-language context. The primary reason for this is that, regardless of subsequent training procedures, the underlying WordPiece vocabulary does not contain tokens specific to Kazakh inflectional morphology.
 
