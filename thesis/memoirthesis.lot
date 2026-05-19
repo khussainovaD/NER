@@ -2,21 +2,23 @@
 \addvspace {10pt}
 \par \nobreak \textbf {{\scshape Table} \hfill Page}\par \nobreak 
 \addvspace {10pt}
-\contentsline {table}{\numberline {1.1}{\ignorespaces Structural characteristics of entity categories in the CTS corpus (adapted from~\cite {ussenbayeva2026heterogeneous}).}}{9}{table.caption.11}%
-\contentsline {table}{\numberline {1.2}{\ignorespaces Summary of key related works on NER and geotag extraction.}}{18}{table.1.2}%
+\contentsline {table}{\numberline {1.1}{\ignorespaces Examples of multilingual complaint fragments and their English translations.}}{9}{table.caption.11}%
+\contentsline {table}{\numberline {1.2}{\ignorespaces Structural characteristics of entity categories in the CTS corpus (adapted from~\cite {ussenbayeva2026heterogeneous}).}}{10}{table.caption.12}%
+\contentsline {table}{\numberline {1.3}{\ignorespaces Summary of key related works on NER and geotag extraction.}}{19}{table.1.3}%
 \addvspace {10pt}
-\contentsline {table}{\numberline {2.1}{\ignorespaces Annotation statistics for the CTS geotag corpus.}}{27}{table.caption.13}%
-\contentsline {table}{\numberline {2.2}{\ignorespaces Token counts by entity type after stratified 70/30 split (1\,925 train / 825 test records).}}{29}{table.caption.14}%
-\contentsline {table}{\numberline {2.3}{\ignorespaces The three fine-tune encoders were all trained with mixed-precision (FP16), on an NVIDIA Tesla T4 GPU, to a stop when their best validation macro-$F_1$ was improved after 2 epochs (for XLM-R and ruBERT) or after 3 epochs (for mE5).}}{33}{table.caption.15}%
+\contentsline {table}{\numberline {2.1}{\ignorespaces Examples of abbreviations appearing in CTS complaint messages.}}{27}{table.caption.14}%
+\contentsline {table}{\numberline {2.2}{\ignorespaces Annotation statistics for the CTS geotag corpus.}}{28}{table.caption.15}%
+\contentsline {table}{\numberline {2.3}{\ignorespaces Token counts by entity type after stratified 70/30 split (1\,925 train / 825 test records).}}{30}{table.caption.16}%
+\contentsline {table}{\numberline {2.4}{\ignorespaces Hyperparameters of the three fine-tuned encoders.}}{33}{table.caption.17}%
 \addvspace {10pt}
-\contentsline {table}{\numberline {3.1}{\ignorespaces XLM-RoBERTa entity-level test performance ($n=825$).}}{41}{table.caption.16}%
-\contentsline {table}{\numberline {3.2}{\ignorespaces ruBERT entity-level test performance, corrected pipeline ($n=825$).}}{43}{table.caption.17}%
-\contentsline {table}{\numberline {3.3}{\ignorespaces Multilingual~E5-base entity-level test performance ($n=825$).}}{46}{table.caption.20}%
-\contentsline {table}{\numberline {3.4}{\ignorespaces Qwen2.5-7B (Ollama, few-shot) entity-level test performance ($n=300$).}}{48}{table.caption.21}%
-\contentsline {table}{\numberline {3.5}{\ignorespaces Comparison of four open-weight LLMs under identical few-shot prompting on the 300-record evaluation subset. Macro-averaged metrics.}}{50}{table.caption.22}%
-\contentsline {table}{\numberline {3.6}{\ignorespaces Baseline results on the test partition.}}{50}{table.caption.23}%
-\contentsline {table}{\numberline {3.7}{\ignorespaces Final comparison of the four primary approaches on the test partition. Throughput $\rho $ is the average number of records processed per second on a Tesla~T4 GPU (encoders) or Ollama CPU runtime (Qwen2.5). For Qwen2.5, macro figures are computed on the 300-record evaluation subset; for the encoders, on the full 825-record test set.}}{52}{table.caption.25}%
-\contentsline {table}{\numberline {3.8}{\ignorespaces Per-class $F_1$ across the four primary approaches. Highest score per row is in bold.}}{54}{table.caption.27}%
-\contentsline {table}{\numberline {3.9}{\ignorespaces Boundary stability (mean character-level Jaccard, Equation~\eqref {eq:jaccard}, over type-matched overlapping span pairs).}}{59}{table.caption.28}%
-\contentsline {table}{\numberline {3.10}{\ignorespaces Confusion rates on the two diagnostic axes (token-level). Rows show the percentage of gold tokens of the source class that the model labels as the destination class.}}{59}{table.caption.29}%
+\contentsline {table}{\numberline {3.1}{\ignorespaces XLM-RoBERTa entity-level test performance ($n=825$).}}{41}{table.caption.18}%
+\contentsline {table}{\numberline {3.2}{\ignorespaces ruBERT entity-level test performance, corrected pipeline ($n=825$).}}{43}{table.caption.19}%
+\contentsline {table}{\numberline {3.3}{\ignorespaces Multilingual~E5-base entity-level test performance ($n=825$).}}{46}{table.caption.22}%
+\contentsline {table}{\numberline {3.4}{\ignorespaces Qwen2.5-7B (Ollama, few-shot) entity-level test performance ($n=300$).}}{48}{table.caption.23}%
+\contentsline {table}{\numberline {3.5}{\ignorespaces Comparison of four open-weight LLMs under identical few-shot prompting on the 300-record evaluation subset. Macro-averaged metrics.}}{50}{table.caption.24}%
+\contentsline {table}{\numberline {3.6}{\ignorespaces Baseline results on the test partition.}}{50}{table.caption.25}%
+\contentsline {table}{\numberline {3.7}{\ignorespaces Final comparison of the four primary approaches on the test partition. Throughput $\rho $ is the average number of records processed per second on a Tesla~T4 GPU (encoders) or Ollama CPU runtime (Qwen2.5). For Qwen2.5, macro figures are computed on the 300-record evaluation subset; for the encoders, on the full 825-record test set.}}{52}{table.caption.27}%
+\contentsline {table}{\numberline {3.8}{\ignorespaces Per-class $F_1$ across the four primary approaches. Highest score per row is in bold.}}{54}{table.caption.29}%
+\contentsline {table}{\numberline {3.9}{\ignorespaces Boundary stability (mean character-level Jaccard, Equation~\eqref {eq:jaccard}, over type-matched overlapping span pairs).}}{59}{table.caption.30}%
+\contentsline {table}{\numberline {3.10}{\ignorespaces Confusion rates on the two diagnostic axes (token-level). Rows show the percentage of gold tokens of the source class that the model labels as the destination class.}}{60}{table.caption.31}%
 \addvspace {10pt}
