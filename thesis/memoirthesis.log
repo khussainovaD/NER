@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.29 (MiKTeX 26.2) (preloaded format=pdflatex 2026.5.13)  19 MAY 2026 19:49
+This is pdfTeX, Version 3.141592653-2.6-1.40.29 (MiKTeX 26.2) (preloaded format=pdflatex 2026.5.13)  30 MAY 2026 21:07
 entering extended mode
  restricted \write18 enabled.
  file:line:error style messages enabled.
@@ -1574,7 +1574,10 @@ File: tikzlibrarytopaths.code.tex 2025-08-29 v3.1.11a (3.1.11a)
 \c@lema=\count490
 \c@cor=\count491
 \c@resu=\count492
- (memoirthesis.aux)
+ (memoirthesis.aux
+Package babel Info: 'russian' activates 'russian' shorthands.
+(babel)             Reported on input line 11.
+)
 \openout1 = `memoirthesis.aux'.
 
 LaTeX Font Info:    Checking defaults for OML/cmm/m/it on input line 142.
@@ -1672,7 +1675,7 @@ line 142.
 Package nag Info: Command \topcaption not defined, skipping amendment on input 
 line 142.
  (frontmatter/title.tex
-<logos/AITU.png, id=270, 137.01187pt x 78.2925pt>
+<logos/AITU.png, id=278, 137.01187pt x 78.2925pt>
 File: logos/AITU.png Graphic file (type png)
 <use logos/AITU.png>
 Package pdftex.def Info: logos/AITU.png  used on input line 58.
@@ -1725,12 +1728,45 @@ Package microtype Info: Loading generic protrusion settings for font family
 
 
 
-]) (frontmatter/declaration.tex) [2
+] [2
+
+
+]
+Underfull \hbox (badness 4582) in paragraph at lines 32--33
+\T2A/cmr/m/n/12 азаматтарыны­ ©оЎамды© к°лiкке ©атысты шаЎымдарыны­ ілкен к°птi
+лдi
+ []
+
+[3
+
+
+]) (frontmatter/declaration.tex) (frontmatter/definitions.tex
+pdfTeX warning (ext4): destination with the same identifier (name{page.ii}) has
+ been already used, duplicate ignored
+<to be read again> 
+                   \relax 
+l.1 \chapter
+            *{Definitions} [2
 
 
 
-] (memoirthesis.lot) [3] [4]
-(memoirthesis.lof) [5] (memoirthesis.toc [6] [7]) [8] (frontmatter/intro.tex
+]) (frontmatter/abbreviations.tex
+pdfTeX warning (ext4): destination with the same identifier (name{page.iii}) ha
+s been already used, duplicate ignored
+<to be read again> 
+                   \relax 
+l.1 \chapter
+            *{Designations and Abbreviations} [3
+
+]) [4
+
+] (memoirthesis.lot
+
+LaTeX Font Warning: Font shape `OT1/cmr/bx/sc' undefined
+(Font)              using `OT1/cmr/bx/n' instead on input line 5.
+
+) [5] [6] (memoirthesis.lof) [7] (memoirthesis.toc [8] [9]) [10]
+(frontmatter/intro.tex
 pdfTeX warning (ext4): destination with the same identifier (name{page.1}) has 
 been already used, duplicate ignored
 <to be read again> 
@@ -1748,9 +1784,6 @@ Chapter 1.
 LaTeX Font Info:    Font shape `T2A/cmtt/bx/n' in size <12> not available
 (Font)              Font shape `T2A/cmtt/m/n' tried instead on input line 54.
  [7]
-Package babel Info: 'russian' activates 'russian' shorthands.
-(babel)             Reported on input line 88.
-
 (C:\Users\Agonia\AppData\Local\Programs\MiKTeX\tex/generic/babel/locale/kk\babe
 l-kazakh.tex)
 Package babel Info: Importing data for kazakh
@@ -1907,7 +1940,7 @@ Overfull \vbox (14.49998pt too high) has occurred while \output is active []
 
 
 [50]
-<chapters/chapter03/figures/macrobar.png, id=900, 715.11165pt x 422.7795pt>
+<chapters/chapter03/figures/macrobar.png, id=932, 715.11165pt x 422.7795pt>
 File: chapters/chapter03/figures/macrobar.png Graphic file (type png)
 <use chapters/chapter03/figures/macrobar.png>
 Package pdftex.def Info: chapters/chapter03/figures/macrobar.png  used on input
@@ -1918,7 +1951,7 @@ Overfull \vbox (14.49998pt too high) has occurred while \output is active []
 
 
 [51]
-<chapters/chapter03/figures/per_class_f1.png, id=907, 858.20625pt x 424.2249pt>
+<chapters/chapter03/figures/per_class_f1.png, id=939, 858.20625pt x 424.2249pt>
 
 File: chapters/chapter03/figures/per_class_f1.png Graphic file (type png)
 <use chapters/chapter03/figures/per_class_f1.png>
@@ -1998,7 +2031,7 @@ Underfull \hbox (badness 4001) in paragraph at lines 140--142
 Class memoir Warning: The material used in the headers is too large
 (28.99998pt) for the given head height (14.5pt), it is recommended to
 either increase the head height or redesign the header
-(in both cases you will find help in the memoir manual). on input line 207.
+(in both cases you will find help in the memoir manual). on input line 209.
 
 No complaints by nag.
 [71]
@@ -2016,17 +2049,21 @@ No complaints by nag.
 LaTeX2e <2025-11-01>
 L3 programming layer <2020/03/25>
  ***********
+
+
+LaTeX Font Warning: Some font shapes were not available, defaults substituted.
+
 Package rerunfilecheck Info: File `memoirthesis.out' has not changed.
-(rerunfilecheck)             Checksum: 1041D9408DB47497A496D2010F12DC13;15441.
+(rerunfilecheck)             Checksum: 74CD9821B397B329757737F94846E62C;15746.
  ) 
 Here is how much of TeX's memory you used:
- 35130 strings out of 467691
- 628332 string characters out of 5414503
- 1237841 words of memory out of 5000000
- 63319 multiletter control sequences out of 15000+600000
- 659558 words of font info for 119 fonts, out of 8000000 for 9000
+ 35174 strings out of 467691
+ 629460 string characters out of 5414503
+ 1236866 words of memory out of 5000000
+ 63346 multiletter control sequences out of 15000+600000
+ 659233 words of font info for 120 fonts, out of 8000000 for 9000
  1141 hyphenation exceptions out of 8191
- 85i,13n,131p,2591b,810s stack positions out of 10000i,1000n,20000p,200000b,200000s
+ 85i,13n,131p,3383b,810s stack positions out of 10000i,1000n,20000p,200000b,200000s
  <C:\Users\Agonia\AppData\Local\MiKTeX\fonts/pk/ljfour/lh/lh-t2a/dpi600\latt1
 440.pk> <C:\Users\Agonia\AppData\Local\MiKTeX\fonts/pk/ljfour/lh/lh-t2a/dpi600\
 latt1095.pk> <C:\Users\Agonia\AppData\Local\MiKTeX\fonts/pk/ljfour/lh/lh-t2a/dp
@@ -2040,35 +2077,36 @@ TeX\fonts/pk/ljfour/lh/lh-t2a/dpi600\lati1200.pk> <C:\Users\Agonia\AppData\Loca
 l\MiKTeX\fonts/pk/ljfour/lh/lh-t2a/dpi600\labx1728.pk> <C:\Users\Agonia\AppData
 \Local\MiKTeX\fonts/pk/ljfour/lh/lh-t2a/dpi600\lacc1095.pk> <C:\Users\Agonia\Ap
 pData\Local\MiKTeX\fonts/pk/ljfour/lh/lh-t2a/dpi600\labx1200.pk> <C:\Users\Agon
-ia\AppData\Local\MiKTeX\fonts/pk/ljfour/lh/lh-t2a/dpi600\laxc1200.pk> <C:\Users
-\Agonia\AppData\Local\MiKTeX\fonts/pk/ljfour/lh/lh-t2a/dpi600\lacc1200.pk> <C:\
-Users\Agonia\AppData\Local\MiKTeX\fonts/pk/ljfour/lh/lh-t2a/dpi600\larm1095.pk>
- <C:\Users\Agonia\AppData\Local\MiKTeX\fonts/pk/ljfour/lh/lh-t2a/dpi600\labx109
-5.pk> <C:\Users\Agonia\AppData\Local\MiKTeX\fonts/pk/ljfour/lh/lh-t2a/dpi600\la
-tt1200.pk> <C:\Users\Agonia\AppData\Local\MiKTeX\fonts/pk/ljfour/lh/lh-t2a/dpi6
-00\labx2488.pk> <C:\Users\Agonia\AppData\Local\MiKTeX\fonts/pk/ljfour/lh/lh-t2a
-/dpi600\larm1200.pk> <C:\Users\Agonia\AppData\Local\MiKTeX\fonts/pk/ljfour/lh/l
-h-t2a/dpi600\lacc1440.pk> <C:\Users\Agonia\AppData\Local\MiKTeX\fonts/pk/ljfour
-/lh/lh-t2a/dpi600\larm1440.pk> <C:\Users\Agonia\AppData\Local\MiKTeX\fonts/pk/l
-jfour/lh/lh-t2a/dpi600\larm2074.pk><C:/Users/Agonia/AppData/Local/Programs/MiKT
-eX/fonts/type1/public/amsfonts/cm/cmbx12.pfb><C:/Users/Agonia/AppData/Local/Pro
-grams/MiKTeX/fonts/type1/public/amsfonts/cm/cmex10.pfb><C:/Users/Agonia/AppData
-/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmmi10.pfb><C:/Users/Agon
-ia/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmmi12.pfb><C:/
-Users/Agonia/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmmi6
+ia\AppData\Local\MiKTeX\fonts/pk/ljfour/lh/lh-t2a/dpi600\lacc1200.pk> <C:\Users
+\Agonia\AppData\Local\MiKTeX\fonts/pk/ljfour/lh/lh-t2a/dpi600\larm1095.pk> <C:\
+Users\Agonia\AppData\Local\MiKTeX\fonts/pk/ljfour/lh/lh-t2a/dpi600\labx1095.pk>
+ <C:\Users\Agonia\AppData\Local\MiKTeX\fonts/pk/ljfour/lh/lh-t2a/dpi600\latt120
+0.pk> <C:\Users\Agonia\AppData\Local\MiKTeX\fonts/pk/ljfour/lh/lh-t2a/dpi600\la
+bx2488.pk> <C:\Users\Agonia\AppData\Local\MiKTeX\fonts/pk/ljfour/lh/lh-t2a/dpi6
+00\larm1200.pk> <C:\Users\Agonia\AppData\Local\MiKTeX\fonts/pk/ljfour/lh/lh-t2a
+/dpi600\lacc1440.pk> <C:\Users\Agonia\AppData\Local\MiKTeX\fonts/pk/ljfour/lh/l
+h-t2a/dpi600\larm1440.pk> <C:\Users\Agonia\AppData\Local\MiKTeX\fonts/pk/ljfour
+/lh/lh-t2a/dpi600\larm2074.pk><C:/Users/Agonia/AppData/Local/Programs/MiKTeX/fo
+nts/type1/public/amsfonts/cm/cmbx12.pfb><C:/Users/Agonia/AppData/Local/Programs
+/MiKTeX/fonts/type1/public/amsfonts/cm/cmcsc10.pfb><C:/Users/Agonia/AppData/Loc
+al/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmex10.pfb><C:/Users/Agonia/A
+ppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmmi10.pfb><C:/User
+s/Agonia/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmmi12.pf
+b><C:/Users/Agonia/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm
+/cmmi6.pfb><C:/Users/Agonia/AppData/Local/Programs/MiKTeX/fonts/type1/public/am
+sfonts/cm/cmmi8.pfb><C:/Users/Agonia/AppData/Local/Programs/MiKTeX/fonts/type1/
+public/amsfonts/cm/cmr10.pfb><C:/Users/Agonia/AppData/Local/Programs/MiKTeX/fon
+ts/type1/public/amsfonts/cm/cmr12.pfb><C:/Users/Agonia/AppData/Local/Programs/M
+iKTeX/fonts/type1/public/amsfonts/cm/cmr8.pfb><C:/Users/Agonia/AppData/Local/Pr
+ograms/MiKTeX/fonts/type1/public/amsfonts/cm/cmsy10.pfb><C:/Users/Agonia/AppDat
+a/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmsy8.pfb><C:/Users/Agon
+ia/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmsy9.pfb><C:/U
+sers/Agonia/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmtt12
 .pfb><C:/Users/Agonia/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts
-/cm/cmmi8.pfb><C:/Users/Agonia/AppData/Local/Programs/MiKTeX/fonts/type1/public
-/amsfonts/cm/cmr10.pfb><C:/Users/Agonia/AppData/Local/Programs/MiKTeX/fonts/typ
-e1/public/amsfonts/cm/cmr12.pfb><C:/Users/Agonia/AppData/Local/Programs/MiKTeX/
-fonts/type1/public/amsfonts/cm/cmr8.pfb><C:/Users/Agonia/AppData/Local/Programs
-/MiKTeX/fonts/type1/public/amsfonts/cm/cmsy10.pfb><C:/Users/Agonia/AppData/Loca
-l/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmsy8.pfb><C:/Users/Agonia/App
-Data/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmsy9.pfb><C:/Users/A
-gonia/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/symbols/msbm10.
-pfb>
-Output written on memoirthesis.pdf (80 pages, 947174 bytes).
+/symbols/msbm10.pfb>
+Output written on memoirthesis.pdf (84 pages, 1011900 bytes).
 PDF statistics:
- 2059 PDF objects out of 2073 (max. 8388607)
- 228 named destinations out of 1000 (max. 500000)
- 21036 words of extra memory for PDF output out of 24883 (max. 10000000)
+ 2168 PDF objects out of 2487 (max. 8388607)
+ 238 named destinations out of 1000 (max. 500000)
+ 21564 words of extra memory for PDF output out of 24883 (max. 10000000)
 
